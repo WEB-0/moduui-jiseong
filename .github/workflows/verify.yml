@@ -1,0 +1,40 @@
+name: Verify examples
+'on':
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      MPLBACKEND: Agg
+      PYTHONUTF8: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Install fonts and Python packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-nanum fonts-liberation
+          python -m pip install -r requirements.txt
+      - name: Document structure
+        run: python tests/test_documents.py
+      - name: Document examples
+        run: python tests/check_examples.py
+      - name: Numeric checks
+        run: python tests/check_numeric.py
+      - name: Figure examples and invalid inputs
+        run: python tests/run_tests.py
+      - name: Regression checks
+        run: python tests/run_regression.py
