@@ -1,0 +1,5 @@
+{"type":"chart","kind":"dot","width_mm":58,"height_mm":46,"categories":["(가)","(나)","(다)","(라)"],
+ "series":[{"name":"출생률","values":[34,11,17,9],"marker":"^","fill":"black"},
+           {"name":"사망률","values":[9,9,7,11],"marker":"^","fill":"white"},
+           {"name":"순 이동률","values":[-1,2,0,3],"marker":"o","fill":"light"}],
+ "ylim":[-5,40],"yticks":[-5,0,5,10,15,20,25,30,35,40],"yunit":"(‰)","grid":"y","source":"* 가상 자료임"}

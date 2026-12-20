@@ -1,0 +1,26 @@
+name: 교과 그림 제안
+description: 수업에서 그리기 어려웠던 그림을 글로 설명해 주세요.
+title: "[그림] "
+body:
+  - type: markdown
+    attributes:
+      value: 공개할 수 있는 가상의 예를 적어 주세요. 미공개 시험지와 학생 정보는 올리지 마세요.
+  - type: input
+    id: subject
+    attributes:
+      label: 과목과 단원
+      placeholder: 생명과학 · 흥분의 전도
+    validations:
+      required: true
+  - type: textarea
+    id: diagram
+    attributes:
+      label: 그림에 어떤 조건이 필요할까요?
+      placeholder: 축삭의 P, Q, R 사이를 각각 6 cm와 9 cm로 표시하고 옆에 막전위 그래프를 놓습니다.
+    validations:
+      required: true
+  - type: textarea
+    id: hidden
+    attributes:
+      label: 학생이 스스로 찾아야 하는 값이나 주의점
+      placeholder: 전도 속도는 학생이 계산해야 하니 표시하지 않습니다.

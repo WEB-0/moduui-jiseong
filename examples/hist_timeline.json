@@ -1,0 +1,6 @@
+{"type":"timeline","width_mm":82,"start":1860,"end":1950,
+ "ticks":[{"at":1876,"label":"1876","event":"강화도\n조약"},{"at":1894,"label":"1894","event":"갑오\n개혁"},
+          {"at":1910,"label":"1910","event":"국권\n피탈"},{"at":1919,"label":"1919","event":"3·1\n운동"},
+          {"at":1945,"label":"1945","event":"광복"}],
+ "periods":[{"from":1876,"to":1894,"label":"(가)"},{"from":1910,"to":1919,"label":"(나)"},{"from":1919,"to":1945,"label":"(다)"}],
+ "height_mm":26,"top":2.2}

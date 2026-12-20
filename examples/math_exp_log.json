@@ -1,0 +1,100 @@
+{
+  "type": "graph",
+  "width_mm": 62,
+  "xlim": [
+    -1.5,
+    5
+  ],
+  "ylim": [
+    -1.8,
+    4.2
+  ],
+  "aspect": "equal",
+  "elements": [
+    {
+      "kind": "function",
+      "expr": "2**x - 1",
+      "domain": [
+        -1.5,
+        2.4
+      ],
+      "label": "$y=2^{x}-1$",
+      "label_at": 2.25,
+      "label_pos": "e"
+    },
+    {
+      "kind": "function",
+      "expr": "log2(x+1)",
+      "domain": [
+        -0.7,
+        5
+      ],
+      "label": "$y=\\log_{2}(x+1)$",
+      "label_at": 4.4,
+      "label_pos": "se",
+      "label_off": 4
+    },
+    {
+      "kind": "line",
+      "point": [
+        0,
+        3
+      ],
+      "slope": -1,
+      "xrange": [
+        -0.8,
+        4.6
+      ],
+      "style": "solid"
+    },
+    {
+      "kind": "point",
+      "at": [
+        1,
+        1
+      ],
+      "label": "A",
+      "pos": "nw"
+    },
+    {
+      "kind": "point",
+      "at": [
+        "log2(3)",
+        "2"
+      ],
+      "fill": "filled"
+    },
+    {
+      "kind": "text",
+      "at": [
+        "log2(3)",
+        2
+      ],
+      "text": "B",
+      "pos": "w",
+      "off": 5
+    },
+    {
+      "kind": "point",
+      "at": [
+        2,
+        "log2(3)"
+      ],
+      "label": "C",
+      "pos": "se"
+    },
+    {
+      "kind": "tick",
+      "axis": "y",
+      "at": 3,
+      "label": "$3$",
+      "off": 6.5
+    }
+  ],
+  "axes": {
+    "x": "x",
+    "y": "y",
+    "origin": "O",
+    "origin_pos": "se"
+  }
+}

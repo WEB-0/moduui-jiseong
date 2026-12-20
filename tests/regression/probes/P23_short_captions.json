@@ -1,0 +1,16 @@
+{
+  "type": "panels",
+  "panels": [
+    {
+      "type": "graph",
+      "elements": []
+    },
+    {
+      "type": "graph",
+      "elements": []
+    }
+  ],
+  "captions": [
+    "가"
+  ]
+}

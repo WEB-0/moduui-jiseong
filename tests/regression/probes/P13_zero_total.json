@@ -1,0 +1,25 @@
+{
+  "type": "chart",
+  "kind": "stacked",
+  "percent": true,
+  "series": [
+    {
+      "name": "A",
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "B",
+      "values": [
+        0,
+        4
+      ]
+    }
+  ],
+  "categories": [
+    "가",
+    "나"
+  ]
+}

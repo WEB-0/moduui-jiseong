@@ -1,0 +1,27 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "function",
+      "expr": "abs(x)"
+    },
+    {
+      "kind": "tangent",
+      "expr": "abs(x)",
+      "x": 0,
+      "xrange": [
+        -2.5,
+        2.5
+      ]
+    }
+  ],
+  "axes": null,
+  "xlim": [
+    -3,
+    3
+  ],
+  "ylim": [
+    -1,
+    3
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "map",
+  "preset": "africa",
+  "width_mm": 60,
+  "highlight": [
+    {
+      "country": "KEN",
+      "fill": "gray"
+    }
+  ],
+  "points": [
+    {
+      "lon": 8,
+      "lat": 12,
+      "label": "A"
+    },
+    {
+      "lon": 30,
+      "lat": -15,
+      "label": "B"
+    }
+  ],
+  "graticule": {
+    "lat": [
+      0
+    ],
+    "labels": true
+  }
+}

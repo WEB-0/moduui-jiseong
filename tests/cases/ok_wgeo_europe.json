@@ -1,0 +1,44 @@
+{
+ "type": "map",
+ "preset": "europe",
+ "width_mm": 66,
+ "highlight": [
+  {
+   "country": "프랑스",
+   "fill": "gray"
+  },
+  {
+   "country": "폴란드",
+   "fill": "white",
+   "hatch": "////"
+  }
+ ],
+ "points": [
+  {
+   "lon": -3.7,
+   "lat": 40.4,
+   "label": "A",
+   "pos": "auto"
+  },
+  {
+   "lon": 12.5,
+   "lat": 41.9,
+   "label": "B",
+   "pos": "auto"
+  },
+  {
+   "lon": 18.1,
+   "lat": 59.3,
+   "label": "C",
+   "pos": "auto"
+  }
+ ],
+ "texts": [
+  {
+   "lon": -8,
+   "lat": 47,
+   "text": "대서양",
+   "size": 6.5
+  }
+ ]
+}

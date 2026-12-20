@@ -1,0 +1,12 @@
+{"type":"graph","width_mm":70,"xlim":[-1.5,9],"ylim":[-1.4,3.6],"aspect":"equal",
+ "axes":{"x":"x","y":"y","origin":"O"},
+ "elements":[
+  {"kind":"field","at":[2,0],"w":2,"h":3,"symbol":"x","spacing":0.65,"border":"solid","label":"Ⅰ"},
+  {"kind":"field","at":[4,0],"w":2,"h":3,"symbol":"dot","spacing":0.65,"border":"solid","label":"Ⅱ"},
+  {"kind":"polygon","points":[[-1.2,0.5],[0.3,0.5],[0.3,2],[-1.2,2]],"lw":1.1},
+  {"kind":"point","at":[0.3,1.25],"label":"p","pos":"e","off":3},
+  {"kind":"arrow","from":[0.8,2.6],"to":[1.8,2.6],"label":"$v$"},
+  {"kind":"tick","axis":"x","at":2,"label":"$d$"},
+  {"kind":"tick","axis":"x","at":4,"label":"$2d$"},
+  {"kind":"tick","axis":"x","at":6,"label":"$3d$"}
+ ]}

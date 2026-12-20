@@ -1,0 +1,183 @@
+"""End-to-end tests for document generation. All output is temporary."""
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_exam import build
+from check_exam import package
+from exam_layout import load_exam, plan, read_json, save_json
+
+
+class DocumentTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        self.src = self.base / "문항 묶음.json"
+        self.dst = self.base / "새 시험지"
+        self.exam = read_json(ROOT / "examples/documents/sample.json")
+        self.q = self.exam["items"][0]
+
+    def run_build(self):
+        save_json(self.src, self.exam)
+        return build(self.src, self.dst)
+
+    def rejection(self):
+        with self.assertRaises(ValueError):
+            self.run_build()
+        self.assertFalse(self.dst.exists())
+
+    def test_hwpx_title_space_style(self):
+        self.run_build()
+        with ZipFile(self.dst / "exam.hwpx") as z:
+            root = ET.fromstring(z.read("Contents/section0.xml"))
+        runs = [
+            (node.get("charPrIDRef"), node.findtext("{*}t"))
+            for node in root.find(".//{*}p").findall("{*}run")
+        ]
+        spaces = {style for style, value in runs if value and value.isspace()}
+        words = {style for style, value in runs if value and not value.isspace()}
+        self.assertTrue(spaces and words)
+        self.assertTrue(spaces.isdisjoint(words))
+
+    def test_guard_against_overwrite(self):
+        self.dst.mkdir()
+        p = self.dst / "exam.hwpx"
+        p.write_bytes(b"keep")
+        with self.assertRaises(ValueError):
+            self.run_build()
+        self.assertEqual(p.read_bytes(), b"keep")
+
+    def test_relative_and_auto_table_width(self):
+        fig = self.q.pop("figure")
+        del fig["width_mm"]
+        save_json(self.base / "표.json", fig)
+        self.q["figure"] = "표.json"
+        r = self.run_build()
+        self.assertGreater(r["figures"]["Q01"]["width_mm"], 0)
+        self.assertEqual(read_json(self.dst / "exam.json")["items"][0]["figure"], fig)
+
+    def test_limit_width(self):
+        self.q["figure"]["width_mm"] = 145
+        r = self.run_build()
+        self.assertEqual(r["figures"]["Q01"]["width_mm"], 118)
+        self.assertTrue(r["notes"])
+        self.assertAlmostEqual(r["hwpx"]["images"]["Q01"]["width_mm"], 118, 2)
+
+    def test_limit_height(self):
+        self.q["figure"]["height_mm"] = 132
+        r = self.run_build()["figures"]["Q01"]
+        self.assertLess(r["height_mm"], 132)
+        self.assertAlmostEqual(
+            r["width_mm"] / r["height_mm"], r["pixels"][0] / r["pixels"][1]
+        )
+
+    def test_a4_mixed_repeated(self):
+        self.exam["paper"] = "A4"
+        self.q["figure"]["width_mm"] = 151
+        self.exam["items"] += [
+            {
+                "subject": "수학",
+                "ask": "1 + 2의 값은?",
+                "answer": 3,
+                "why": "합은 3이다.",
+            },
+            self.q,
+        ]
+        r = self.run_build()
+        self.assertEqual(r["planned_pages"], 4)
+        for ext in ("hwpx", "docx"):
+            self.assertEqual(list(r[ext]["images"]), ["Q01", "Q03"])
+            self.assertAlmostEqual(r[ext]["images"]["Q03"]["width_mm"], 151, 2)
+
+    def test_student_copy(self):
+        self.exam["solutions"] = False
+        self.q["why"] = "해설확인전용"
+        r = self.run_build()
+        self.assertEqual(r["planned_pages"], 1)
+        self.assertNotIn("answer", read_json(self.dst / "exam.json")["items"][0])
+        for ext in ("docx", "hwpx"):
+            with ZipFile(self.dst / ("exam." + ext)) as z:
+                self.assertFalse(
+                    any("해설확인전용".encode() in z.read(n) for n in z.namelist())
+                )
+
+    def test_no_figure_and_short_answer(self):
+        self.exam["items"] = [
+            {
+                "subject": "수학",
+                "ask": "x − 4 = 3일 때\nx의 값은?",
+                "answer": 7,
+                "why": "양변에 4를 더한다.",
+            }
+        ]
+        r = self.run_build()
+        self.assertEqual(r["planned_pages"], 2)
+        self.assertEqual(r["figures"], {})
+
+    def test_bad_answer(self):
+        for bad in (0, 6, True, 1.5):
+            self.q["answer"] = bad
+            self.rejection()
+
+    def test_extra_key_and_long_text(self):
+        self.q["width"] = 80
+        self.rejection()
+        del self.q["width"]
+        self.q["lead"] = "긴 지문 " * 800
+        self.rejection()
+
+    def test_options(self):
+        self.q["choices"] = ["A", "A", "B", "C", "D"]
+        self.rejection()
+        self.q["choices"].pop()
+        self.rejection()
+
+    def test_outside_reference(self):
+        self.q["figure"] = "../표.json"
+        self.rejection()
+
+    def test_strict_rollback(self):
+        self.exam["items"].append(
+            dict(self.q, figure=read_json(ROOT / "tests/cases/arrow_overlap.json"))
+        )
+        self.rejection()
+
+    def test_corrupt_picture(self):
+        self.run_build()
+        spec = load_exam(self.src)
+        layout = plan(spec, self.dst)
+        (self.dst / "figures/Q01.png").write_bytes(b"damaged")
+        for ext in ("docx", "hwpx"):
+            with self.assertRaisesRegex(ValueError, "PNG"):
+                package(ext, self.dst, spec, layout)
+
+    def test_altered_size(self):
+        self.run_build()
+        spec = load_exam(self.src)
+        layout = plan(spec, self.dst)
+        for ext, entry, selector, attr in [
+            ("hwpx", "Contents/section0.xml", ".//{*}pic/{*}sz", "width"),
+            ("docx", "word/document.xml", ".//{*}inline/{*}extent", "cy"),
+        ]:
+            path = self.dst / ("exam." + ext)
+            with ZipFile(path) as z:
+                parts = {k: z.read(k) for k in z.namelist()}
+            root = ET.fromstring(parts[entry])
+            root.find(selector).set(attr, "10")
+            parts[entry] = ET.tostring(root, encoding="utf-8")
+            with ZipFile(path, "w") as z:
+                for k, v in parts.items():
+                    z.writestr(k, v)
+            with self.assertRaisesRegex(ValueError, "크기|너비|높이"):
+                package(ext, self.dst, spec, layout)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

@@ -1,0 +1,56 @@
+{
+  "type": "graph",
+  "axes": null,
+  "width_mm": 60,
+  "xlim": [
+    -4,
+    4
+  ],
+  "ylim": [
+    -1.5,
+    2.5
+  ],
+  "elements": [
+    {
+      "kind": "arc",
+      "center": [
+        0,
+        0
+      ],
+      "r": 2,
+      "from_deg": 0,
+      "to_deg": 180,
+      "style": "dashed"
+    },
+    {
+      "kind": "star",
+      "type": "sun",
+      "at": [
+        0,
+        0
+      ],
+      "r": 0.22
+    },
+    {
+      "kind": "star",
+      "type": "earth",
+      "at": [
+        2,
+        0
+      ],
+      "r": 0.15
+    },
+    {
+      "kind": "callout",
+      "at": [
+        2,
+        0
+      ],
+      "box": [
+        3.1,
+        1.1
+      ],
+      "text": "지구"
+    }
+  ]
+}

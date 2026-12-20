@@ -1,0 +1,52 @@
+{
+ "type": "chart",
+ "kind": "bar",
+ "lang": "en",
+ "width_mm": 82,
+ "height_mm": 56,
+ "title": "Weekly Reading Time of Students by Grade\n(2024 and 2025)",
+ "categories": [
+  "Grade\n7",
+  "Grade\n8",
+  "Grade\n9",
+  "Grade\n10",
+  "Grade\n11"
+ ],
+ "series": [
+  {
+   "name": "2024",
+   "values": [
+    4.2,
+    3.8,
+    3.1,
+    2.6,
+    2.2
+   ]
+  },
+  {
+   "name": "2025",
+   "values": [
+    4.6,
+    3.5,
+    3.4,
+    2.4,
+    1.8
+   ]
+  }
+ ],
+ "ylim": [
+  0,
+  6
+ ],
+ "yticks": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "ylabel": "(hours)",
+ "legend_loc": "upper right"
+}

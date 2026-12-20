@@ -1,0 +1,38 @@
+{
+  "type": "chart",
+  "kind": "bar",
+  "width_mm": 74,
+  "height_mm": 45,
+  "categories": [
+    "갑국",
+    "을국",
+    "병국"
+  ],
+  "series": [
+    {
+      "name": "A",
+      "values": [
+        20,
+        30,
+        50
+      ]
+    },
+    {
+      "name": "B",
+      "values": [
+        28,
+        16,
+        40
+      ]
+    }
+  ],
+  "ylim": [
+    0,
+    85
+  ],
+  "value_labels": false,
+  "xticks": [
+    0,
+    2
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "function",
+      "expr": "x**2",
+      "label": "f"
+    }
+  ]
+}

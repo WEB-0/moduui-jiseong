@@ -1,0 +1,3 @@
+{"type":"chart","kind":"pie","width_mm":52,"donut":true,"values":[42,27,18,13],
+ "labels":["42","27","18","13"],"center_text":"(%)",
+ "legend_items":["석유","석탄","천연가스","기타"],"title":"(가)국의 1차 에너지 소비 구조"}

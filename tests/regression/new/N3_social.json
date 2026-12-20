@@ -1,0 +1,40 @@
+{
+  "type": "chart",
+  "kind": "stacked",
+  "categories": [
+    "갑",
+    "을",
+    "병"
+  ],
+  "series": [
+    {
+      "name": "농촌",
+      "values": [
+        65,
+        45,
+        30
+      ]
+    },
+    {
+      "name": "도시",
+      "values": [
+        35,
+        55,
+        70
+      ]
+    }
+  ],
+  "width_mm": 72,
+  "height_mm": 47,
+  "percent": true,
+  "value_labels": true,
+  "yunit": "(%)",
+  "source": "* 가상 자료임",
+  "yticks": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ]
+}

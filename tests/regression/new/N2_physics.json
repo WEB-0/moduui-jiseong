@@ -1,0 +1,50 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "wave",
+      "amplitude": 2,
+      "wavelength": 4,
+      "phase": "pi/2",
+      "domain": [
+        0,
+        8
+      ]
+    },
+    {
+      "kind": "guides",
+      "at": [
+        4,
+        2
+      ],
+      "xlabel": "4",
+      "ylabel": "2"
+    },
+    {
+      "kind": "guides",
+      "at": [
+        6,
+        -2
+      ],
+      "xlabel": "6",
+      "ylabel": "−2"
+    }
+  ],
+  "width_mm": 76,
+  "height_mm": 37,
+  "xlim": [
+    -0.4,
+    8.4
+  ],
+  "ylim": [
+    -2.6,
+    2.6
+  ],
+  "aspect": "auto",
+  "axes": {
+    "x": "거리(m)",
+    "y": "변위(cm)",
+    "y_stack": true,
+    "origin": "O"
+  }
+}

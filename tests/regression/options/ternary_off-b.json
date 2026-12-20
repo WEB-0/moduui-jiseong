@@ -1,0 +1,13 @@
+{
+  "type": "ternary",
+  "points": [
+    {
+      "a": 40,
+      "b": 30,
+      "c": 30,
+      "label": "A",
+      "off": 9,
+      "pos": "n"
+    }
+  ]
+}

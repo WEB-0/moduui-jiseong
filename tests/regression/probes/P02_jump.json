@@ -1,0 +1,35 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "function",
+      "expr": "where(x<0,-1,1)"
+    },
+    {
+      "kind": "function",
+      "expr": "0"
+    },
+    {
+      "kind": "point",
+      "intersect": [
+        "where(x<0,-1,1)",
+        "0"
+      ],
+      "bracket": [
+        -1,
+        1
+      ],
+      "label": "P",
+      "pos": "auto"
+    }
+  ],
+  "axes": null,
+  "xlim": [
+    -2,
+    2
+  ],
+  "ylim": [
+    -1.5,
+    1.5
+  ]
+}

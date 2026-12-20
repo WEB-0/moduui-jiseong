@@ -1,0 +1,39 @@
+{
+  "type": "table",
+  "header": [
+    "원소",
+    {
+      "text": "$_{\\ a}\\mathrm{X}$",
+      "colspan": 2
+    },
+    {
+      "text": "$_{17}\\mathrm{Cl}$",
+      "colspan": 2
+    }
+  ],
+  "rows": [
+    [
+      "동위 원소",
+      "$^{m}\\mathrm{X}$",
+      "$^{m+2}\\mathrm{X}$",
+      "$^{35}\\mathrm{Cl}$",
+      "$^{37}\\mathrm{Cl}$"
+    ],
+    [
+      "원자량",
+      "$m$",
+      "$m+2$",
+      "35",
+      "37"
+    ],
+    [
+      "존재 비율(%)",
+      "$p$",
+      "$100-p$",
+      "75",
+      "25"
+    ]
+  ],
+  "first_col_fill": true,
+  "width_mm": 90
+}

@@ -1,0 +1,5 @@
+{"type":"map","preset":"korea","width_mm":56,"land":"light",
+ "highlight":[{"province":"경기","fill":"gray"},{"province":"전남","fill":"white","hatch":"////"}],
+ "points":[{"lon":128.6,"lat":35.87,"label":"A"},{"lon":127.38,"lat":36.35,"label":"B"},
+           {"lon":129.31,"lat":35.54,"label":"C"},{"lon":128.9,"lat":37.75,"label":"D"}],
+ "scale_km":100}

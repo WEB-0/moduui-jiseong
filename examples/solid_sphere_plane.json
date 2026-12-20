@@ -1,0 +1,111 @@
+{
+  "type": "solid",
+  "width_mm": 58,
+  "view": {
+    "angle": 30,
+    "depth": 0.5
+  },
+  "vertices": {
+    "P1": [
+      -4,
+      -2,
+      0
+    ],
+    "P2": [
+      5,
+      -2,
+      0
+    ],
+    "P3": [
+      5,
+      6,
+      0
+    ],
+    "P4": [
+      -4,
+      6,
+      0
+    ],
+    "O": [
+      0.5,
+      2,
+      2.2
+    ],
+    "H": [
+      0.5,
+      2,
+      0
+    ]
+  },
+  "faces": [
+    {
+      "points": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "fill": "light",
+      "alpha": 0.5
+    }
+  ],
+  "edges": [
+    [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P1"
+    ],
+    {
+      "path": [
+        "O",
+        "H"
+      ],
+      "hidden": true
+    }
+  ],
+  "spheres": [
+    {
+      "center": [
+        0.5,
+        2,
+        2.2
+      ],
+      "r": 2.5,
+      "equator": false
+    }
+  ],
+  "ellipses": [
+    {
+      "center": [
+        0.5,
+        2,
+        0
+      ],
+      "r": "sqrt(2.5**2-2.2**2)",
+      "hidden_back": true
+    }
+  ],
+  "points": [
+    "O",
+    "H"
+  ],
+  "right_angles": [],
+  "labels": {
+    "O": {
+      "text": "O",
+      "pos": "e"
+    },
+    "H": {
+      "text": "H",
+      "pos": "s",
+      "off": 12
+    },
+    "P1": {
+      "text": "$\\alpha$",
+      "pos": "ne",
+      "off": 8
+    }
+  }
+}

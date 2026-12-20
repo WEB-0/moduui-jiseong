@@ -1,0 +1,10 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "wave",
+      "amplitude": 1,
+      "wavelength": 0
+    }
+  ]
+}

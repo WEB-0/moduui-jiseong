@@ -1,0 +1,63 @@
+{
+  "type": "graph",
+  "width_mm": 70,
+  "xlim": [
+    -1,
+    7
+  ],
+  "ylim": [
+    -1,
+    1.4
+  ],
+  "aspect": "equal",
+  "axes": {
+    "x": "",
+    "hide_y": true
+  },
+  "elements": [
+    {
+      "kind": "tick",
+      "axis": "x",
+      "at": 0,
+      "label": "$0$",
+      "mark": true
+    },
+    {
+      "kind": "tick",
+      "axis": "x",
+      "at": 2,
+      "label": "$2$",
+      "mark": true
+    },
+    {
+      "kind": "tick",
+      "axis": "x",
+      "at": 5,
+      "label": "$5$",
+      "mark": true
+    },
+    {
+      "kind": "point",
+      "at": [
+        2,
+        0
+      ],
+      "label": "P",
+      "pos": "nw",
+      "off": 3
+    },
+    {
+      "kind": "arrow",
+      "from": [
+        2,
+        0.6
+      ],
+      "to": [
+        5,
+        0.6
+      ],
+      "label": "$v(t)$",
+      "lw": 0.6
+    }
+  ]
+}

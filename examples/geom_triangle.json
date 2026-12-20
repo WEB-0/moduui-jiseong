@@ -1,0 +1,9 @@
+{"type":"graph","width_mm":52,"xlim":[-3.3,3.3],"ylim":[-3.3,3.4],"aspect":"equal","axes":null,
+ "elements":[
+  {"kind":"circle","center":[0,0],"r":3},
+  {"kind":"polygon","points":[["3*cos(2.0)","3*sin(2.0)"],["3*cos(3.75)","3*sin(3.75)"],["3*cos(5.6)","3*sin(5.6)"]],"labels":["A","B","C"]},
+  {"kind":"segment","from":["3*cos(2.0)","3*sin(2.0)"],"to":["3*cos(4.68)","3*sin(4.68)"],"style":"dashed"},
+  {"kind":"point","at":["3*cos(4.68)","3*sin(4.68)"],"label":"D","pos":"s"},
+  {"kind":"point","at":[0,0],"label":"O","pos":"e","off":2.5},
+  {"kind":"angle","vertex":["3*cos(3.75)","3*sin(3.75)"],"from":["3*cos(5.6)","3*sin(5.6)"],"to":["3*cos(2.0)","3*sin(2.0)"],"label":"$\\alpha$","r":0.7}
+ ]}

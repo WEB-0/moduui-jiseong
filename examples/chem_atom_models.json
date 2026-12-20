@@ -1,0 +1,47 @@
+{
+ "type": "graph",
+ "width_mm": 66,
+ "xlim": [
+  0,
+  10.5
+ ],
+ "ylim": [
+  -0.8,
+  4
+ ],
+ "aspect": "equal",
+ "axes": null,
+ "elements": [
+  {
+   "kind": "atom",
+   "at": [
+    1.8,
+    1.8
+   ],
+   "shells": [
+    2,
+    6
+   ],
+   "nucleus": "$+8$",
+   "label": "(가)",
+   "r0": 0.55,
+   "dr": 0.5
+  },
+  {
+   "kind": "atom",
+   "at": [
+    6.2,
+    1.8
+   ],
+   "shells": [
+    2,
+    8,
+    1
+   ],
+   "nucleus": "$+11$",
+   "label": "(나)",
+   "r0": 0.55,
+   "dr": 0.5
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "type": "map",
+ "preset": "east_asia",
+ "width_mm": 72,
+ "land": "light",
+ "points": [
+  {
+   "lon": 116.4,
+   "lat": 39.9,
+   "label": "㉠",
+   "pos": "auto"
+  },
+  {
+   "lon": 121.5,
+   "lat": 31.2,
+   "label": "㉡",
+   "pos": "auto"
+  },
+  {
+   "lon": 126.9,
+   "lat": 37.5,
+   "label": "㉢",
+   "pos": "auto"
+  },
+  {
+   "lon": 135.5,
+   "lat": 34.7,
+   "label": "㉣",
+   "pos": "auto"
+  }
+ ],
+ "callouts": [
+  {
+   "lon": 116.4,
+   "lat": 39.9,
+   "box": [
+    104,
+    47
+   ],
+   "text": "(가) 도성\n외성 건설"
+  },
+  {
+   "lon": 135.5,
+   "lat": 34.7,
+   "box": [
+    143,
+    25
+   ],
+   "text": "(나) 항구\n교역 거점"
+  }
+ ],
+ "texts": [
+  {
+   "lon": 108,
+   "lat": 30,
+   "text": "(국경은 현재 기준)",
+   "size": 6.5
+  }
+ ]
+}

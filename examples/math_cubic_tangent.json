@@ -1,0 +1,90 @@
+{
+ "type": "graph",
+ "width_mm": 60,
+ "xlim": [
+  -1.6,
+  4.2
+ ],
+ "ylim": [
+  -2.6,
+  3.6
+ ],
+ "aspect": "equal",
+ "elements": [
+  {
+   "kind": "function",
+   "expr": "(x**3-4.5*x**2+4.5*x)/1.5",
+   "domain": [
+    -0.75,
+    4
+   ],
+   "label": "$y=f(x)$",
+   "label_at": 3.75,
+   "label_pos": "w",
+   "label_off": 4
+  },
+  {
+   "kind": "tangent",
+   "expr": "(x**3-4.5*x**2+4.5*x)/1.5",
+   "x": 0,
+   "xrange": [
+    -0.9,
+    1.15
+   ],
+   "label": "$l$",
+   "label_at": [
+    1.1,
+    3.3
+   ],
+   "label_pos": "e"
+  },
+  {
+   "kind": "point",
+   "on": "(x**3-4.5*x**2+4.5*x)/1.5",
+   "x": "(3-sqrt(3))/2",
+   "label": "A",
+   "pos": "n",
+   "off": 4
+  },
+  {
+   "kind": "guides",
+   "on": "(x**3-4.5*x**2+4.5*x)/1.5",
+   "x": "(3+sqrt(3))/2",
+   "to_y": false,
+   "xlabel": "$\\beta$",
+   "xlabel_pos": "n"
+  },
+  {
+   "kind": "line",
+   "point": [
+    0,
+    -1
+   ],
+   "slope": 0,
+   "xrange": [
+    -1.4,
+    4.1
+   ],
+   "style": "dashed",
+   "label": "$y=k$",
+   "label_at": [
+    -1.4,
+    -1
+   ],
+   "label_pos": "n"
+  },
+  {
+   "kind": "point",
+   "intersect": [
+    "(x**3-4.5*x**2+4.5*x)/1.5",
+    "-1"
+   ],
+   "bracket": [
+    -1,
+    0
+   ],
+   "label": "P",
+   "pos": "nw"
+  }
+ ]
+}

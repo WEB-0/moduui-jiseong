@@ -1,0 +1,242 @@
+{
+  "type": "panels",
+  "captions": [
+    "(가)",
+    "(나)"
+  ],
+  "gap_mm": 8,
+  "panels": [
+    {
+      "type": "graph",
+      "width_mm": 52,
+      "xlim": [
+        0,
+        10
+      ],
+      "ylim": [
+        -0.3,
+        3.2
+      ],
+      "aspect": "equal",
+      "axes": null,
+      "elements": [
+        {
+          "kind": "ground",
+          "from": [
+            0.5,
+            1
+          ],
+          "to": [
+            9.8,
+            1
+          ],
+          "label": "수평면",
+          "label_at": [
+            0.5,
+            1
+          ],
+          "label_pos": "se"
+        },
+        {
+          "kind": "rect",
+          "at": [
+            1.5,
+            1
+          ],
+          "w": 1.4,
+          "h": 1.0,
+          "label": "P"
+        },
+        {
+          "kind": "arrow",
+          "from": [
+            3.1,
+            1.6
+          ],
+          "to": [
+            4.4,
+            1.6
+          ],
+          "label": "$3v$",
+          "label_pos": "n"
+        },
+        {
+          "kind": "rect",
+          "at": [
+            7.0,
+            1
+          ],
+          "w": 1.4,
+          "h": 1.0,
+          "label": "Q"
+        },
+        {
+          "kind": "text",
+          "at": [
+            7.7,
+            2.3
+          ],
+          "text": "정지",
+          "pos": "n"
+        },
+        {
+          "kind": "rect",
+          "at": [
+            4.6,
+            0.75
+          ],
+          "w": 1.4,
+          "h": 0.25,
+          "fill": "gray",
+          "lw": 0
+        },
+        {
+          "kind": "text",
+          "at": [
+            5.3,
+            0.7
+          ],
+          "text": "마찰 구간",
+          "pos": "s",
+          "size": 8
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "width_mm": 52,
+      "xlim": [
+        0,
+        10
+      ],
+      "ylim": [
+        0,
+        7
+      ],
+      "aspect": "auto",
+      "height_mm": 40,
+      "axes": {
+        "x": "",
+        "y": "",
+        "origin": "0"
+      },
+      "elements": [
+        {
+          "kind": "polyline",
+          "points": [
+            [
+              0,
+              4.5
+            ],
+            [
+              3,
+              4.5
+            ],
+            [
+              3.6,
+              3
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6.4,
+              1.5
+            ],
+            [
+              9,
+              1.5
+            ]
+          ]
+        },
+        {
+          "kind": "guides",
+          "at": [
+            3,
+            4.5
+          ],
+          "to_x": false,
+          "ylabel": "$3v$"
+        },
+        {
+          "kind": "guides",
+          "at": [
+            6,
+            3.0
+          ],
+          "to_x": false,
+          "ylabel": "$2v$"
+        },
+        {
+          "kind": "guides",
+          "at": [
+            9,
+            1.5
+          ],
+          "to_x": false,
+          "ylabel": "$v$"
+        },
+        {
+          "kind": "segment",
+          "from": [
+            3,
+            0
+          ],
+          "to": [
+            3,
+            6.1
+          ],
+          "style": "dashed"
+        },
+        {
+          "kind": "segment",
+          "from": [
+            3.6,
+            0
+          ],
+          "to": [
+            3.6,
+            6.1
+          ],
+          "style": "dashed"
+        },
+        {
+          "kind": "dim",
+          "from": [
+            3,
+            6
+          ],
+          "to": [
+            3.6,
+            6
+          ],
+          "label": "$t_0$"
+        },
+        {
+          "kind": "text",
+          "at": [
+            10.2,
+            0
+          ],
+          "text": "시간",
+          "pos": "s",
+          "off": 3,
+          "size": 8
+        },
+        {
+          "kind": "text",
+          "at": [
+            0,
+            7.2
+          ],
+          "text": "P의\n속도",
+          "pos": "w",
+          "off": 3,
+          "size": 8
+        }
+      ]
+    }
+  ],
+  "width_mm": 112
+}

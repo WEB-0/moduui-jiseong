@@ -1,0 +1,167 @@
+{
+  "type": "graph",
+  "width_mm": 58,
+  "xlim": [
+    0,
+    70
+  ],
+  "ylim": [
+    0,
+    65
+  ],
+  "aspect": "auto",
+  "height_mm": 46,
+  "axes": {
+    "x": "수량(개)",
+    "y": "가격(달러)",
+    "origin": "0",
+    "x_pos": "e",
+    "y_pos": "n"
+  },
+  "elements": [
+    {
+      "kind": "grid",
+      "x": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "y": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "xrange": [
+        0,
+        60
+      ],
+      "yrange": [
+        0,
+        60
+      ]
+    },
+    {
+      "kind": "line",
+      "through": [
+        [
+          0,
+          60
+        ],
+        [
+          60,
+          0
+        ]
+      ],
+      "xrange": [
+        0,
+        60
+      ],
+      "label": "수요",
+      "label_at": [
+        60,
+        0
+      ],
+      "label_pos": "ne"
+    },
+    {
+      "kind": "line",
+      "through": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          60
+        ]
+      ],
+      "xrange": [
+        0,
+        60
+      ],
+      "label": "공급",
+      "label_at": [
+        60,
+        60
+      ],
+      "label_pos": "e"
+    },
+    {
+      "kind": "line",
+      "through": [
+        [
+          0,
+          20
+        ],
+        [
+          40,
+          60
+        ]
+      ],
+      "xrange": [
+        0,
+        40
+      ],
+      "style": "dashed",
+      "label": "$S'$",
+      "label_at": [
+        40,
+        60
+      ],
+      "label_pos": "ne"
+    },
+    {
+      "kind": "point",
+      "at": [
+        30,
+        30
+      ],
+      "label": "E",
+      "pos": "auto",
+      "off": 4,
+      "bg": true
+    },
+    {
+      "kind": "tick",
+      "axis": "x",
+      "at": 10,
+      "label": "10"
+    },
+    {
+      "kind": "tick",
+      "axis": "x",
+      "at": 30,
+      "label": "30"
+    },
+    {
+      "kind": "tick",
+      "axis": "x",
+      "at": 50,
+      "label": "50"
+    },
+    {
+      "kind": "tick",
+      "axis": "y",
+      "at": 20,
+      "label": "20"
+    },
+    {
+      "kind": "tick",
+      "axis": "y",
+      "at": 40,
+      "label": "40"
+    },
+    {
+      "kind": "tick",
+      "axis": "y",
+      "at": 60,
+      "label": "60"
+    }
+  ]
+}

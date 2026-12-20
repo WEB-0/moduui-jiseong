@@ -1,0 +1,88 @@
+{
+ "type": "graph",
+ "width_mm": 58,
+ "xlim": [
+  -3,
+  3
+ ],
+ "ylim": [
+  -3,
+  3
+ ],
+ "aspect": "equal",
+ "axes": {
+  "x": "x",
+  "y": "y",
+  "origin": "O"
+ },
+ "elements": [
+  {
+   "kind": "implicit",
+   "expr": "x**2+y**2-4",
+   "label": "$x^2+y^2=4$",
+   "label_at": [
+    1.55,
+    -1.9
+   ]
+  },
+  {
+   "kind": "line",
+   "point": [
+    0,
+    1
+   ],
+   "slope": 1,
+   "xrange": [
+    -2.8,
+    2
+   ],
+   "label": "$y=x+1$",
+   "label_at": [
+    1.75,
+    2.75
+   ],
+   "label_pos": "e"
+  },
+  {
+   "kind": "polygon",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     "(-1+sqrt(7))/2",
+     "(1+sqrt(7))/2"
+    ],
+    [
+     "(-1-sqrt(7))/2",
+     "(1-sqrt(7))/2"
+    ]
+   ],
+   "fill": "light",
+   "labels": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "kind": "point",
+   "at": [
+    "(-1+sqrt(7))/2",
+    "(1+sqrt(7))/2"
+   ],
+   "label": "A",
+   "pos": "auto"
+  },
+  {
+   "kind": "point",
+   "at": [
+    "(-1-sqrt(7))/2",
+    "(1-sqrt(7))/2"
+   ],
+   "label": "B",
+   "pos": "auto"
+  }
+ ]
+}

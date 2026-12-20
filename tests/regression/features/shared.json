@@ -1,0 +1,7 @@
+{"type":"panels","width_mm":145,"gap_mm":17,
+ "shared_legend":[{"kind":"line","name":"기온 차"},{"fill":"light","name":"강수량 차"}],
+ "source":"* 가상 자료임",
+ "panels":[
+ {"type":"chart","kind":"climate","width_mm":34,"height_mm":35,"categories":["여름","겨울"],"temp":[7,-3],"precip":[24,-10],"temp_range":[-10,10],"precip_range":[-50,50]},
+ {"type":"chart","kind":"climate","width_mm":34,"height_mm":35,"categories":["여름","겨울"],"temp":[2,5],"precip":[-25,10],"temp_range":[-10,10],"precip_range":[-50,50]},
+ {"type":"chart","kind":"climate","width_mm":34,"height_mm":35,"categories":["여름","겨울"],"temp":[-2,7],"precip":[-17,21],"temp_range":[-10,10],"precip_range":[-50,50]}]}

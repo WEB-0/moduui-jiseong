@@ -1,0 +1,13 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "text",
+      "at": [
+        2,
+        0
+      ],
+      "text": "ABC"
+    }
+  ]
+}

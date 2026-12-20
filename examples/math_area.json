@@ -1,0 +1,88 @@
+{
+  "type": "graph",
+  "width_mm": 58,
+  "xlim": [
+    -0.8,
+    4.4
+  ],
+  "ylim": [
+    -1.2,
+    4.6
+  ],
+  "aspect": "equal",
+  "elements": [
+    {
+      "kind": "region",
+      "upper": "@f",
+      "lower": "@g",
+      "domain": [
+        0,
+        "@P.x"
+      ]
+    },
+    {
+      "kind": "function",
+      "expr": "@f",
+      "domain": [
+        -0.3,
+        4.2
+      ],
+      "label": "$y=f(x)$",
+      "label_at": 3.85,
+      "label_pos": "e"
+    },
+    {
+      "kind": "function",
+      "expr": "@g",
+      "domain": [
+        -0.6,
+        4.3
+      ],
+      "label": "$y=x$",
+      "label_at": 4.2,
+      "label_pos": "se"
+    },
+    {
+      "kind": "point",
+      "at": "@P",
+      "label": "P",
+      "pos": "e",
+      "off": 5
+    },
+    {
+      "kind": "guides",
+      "at": "@P",
+      "to_y": false,
+      "xlabel": "@P.x"
+    },
+    {
+      "kind": "text",
+      "at": [
+        1.7,
+        2.35
+      ],
+      "text": "$S$"
+    }
+  ],
+  "axes": {
+    "x": "x",
+    "y": "y",
+    "origin": "O"
+  },
+  "functions": {
+    "f": "-x**2+4*x",
+    "g": "x"
+  },
+  "points": {
+    "P": {
+      "intersect": [
+        "@f",
+        "@g"
+      ],
+      "bracket": [
+        1,
+        4
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "point",
+      "at": [
+        6,
+        1
+      ],
+      "label": "P"
+    }
+  ],
+  "xlim": [
+    -2,
+    2
+  ],
+  "ylim": [
+    -3,
+    3
+  ]
+}

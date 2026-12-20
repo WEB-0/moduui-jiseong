@@ -1,0 +1,62 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "function",
+      "expr": "x**2-2",
+      "domain": [
+        -2.1,
+        2.1
+      ]
+    },
+    {
+      "kind": "line",
+      "through": [
+        [
+          -2,
+          0
+        ],
+        [
+          2.3,
+          2.15
+        ]
+      ],
+      "style": "dashed"
+    },
+    {
+      "kind": "point",
+      "intersect": [
+        "x**2-2",
+        "x/2+1"
+      ],
+      "bracket": [
+        1,
+        2.4
+      ],
+      "label": "P",
+      "pos": "auto"
+    },
+    {
+      "kind": "point",
+      "intersect": [
+        "x**2-2",
+        "x/2+1"
+      ],
+      "bracket": [
+        -2,
+        0
+      ],
+      "label": "Q",
+      "pos": "auto"
+    }
+  ],
+  "width_mm": 68,
+  "xlim": [
+    -2.45,
+    2.5
+  ],
+  "ylim": [
+    -2.5,
+    2.9
+  ]
+}

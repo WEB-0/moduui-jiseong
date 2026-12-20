@@ -1,0 +1,25 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "text",
+      "at": [
+        0,
+        1
+      ],
+      "text": "A"
+    },
+    {
+      "kind": "segment",
+      "from": [
+        -2,
+        1
+      ],
+      "to": [
+        2,
+        1
+      ]
+    }
+  ],
+  "axes": null
+}

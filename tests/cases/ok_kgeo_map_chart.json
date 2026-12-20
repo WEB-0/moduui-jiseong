@@ -1,0 +1,78 @@
+{
+ "type": "panels",
+ "captions": [
+  "(가)",
+  "(나)"
+ ],
+ "gap_mm": 10,
+ "panels": [
+  {
+   "type": "map",
+   "preset": "korea",
+   "width_mm": 40,
+   "highlight": [
+    {
+     "province": "강원",
+     "fill": "gray"
+    },
+    {
+     "province": "제주",
+     "fill": "gray"
+    }
+   ],
+   "points": [
+    {
+     "lon": 127.0,
+     "lat": 37.5,
+     "label": "㉠",
+     "pos": "auto"
+    },
+    {
+     "lon": 129.07,
+     "lat": 35.18,
+     "label": "㉡",
+     "pos": "auto"
+    }
+   ]
+  },
+  {
+   "type": "chart",
+   "kind": "stacked",
+   "width_mm": 40,
+   "height_mm": 44,
+   "categories": [
+    "㉠",
+    "㉡"
+   ],
+   "percent": true,
+   "series": [
+    {
+     "name": "1차",
+     "values": [
+      1,
+      3
+     ],
+     "fill": "white"
+    },
+    {
+     "name": "2차",
+     "values": [
+      19,
+      28
+     ],
+     "fill": "dark"
+    },
+    {
+     "name": "3차",
+     "values": [
+      80,
+      69
+     ],
+     "hatch": "...."
+    }
+   ],
+   "yunit": "(%)",
+   "source": "(2023)"
+  }
+ ]
+}

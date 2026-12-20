@@ -1,0 +1,138 @@
+{
+ "type": "graph",
+ "width_mm": 54,
+ "xlim": [
+  0,
+  8
+ ],
+ "ylim": [
+  0,
+  6
+ ],
+ "aspect": "equal",
+ "axes": null,
+ "elements": [
+  {
+   "kind": "layers",
+   "x": [
+    0,
+    8
+   ],
+   "bounds": [
+    6,
+    4,
+    2,
+    0
+   ],
+   "fills": [
+    "white",
+    "light",
+    "gray"
+   ],
+   "labels": [
+    "A",
+    "B",
+    "C"
+   ],
+   "label_x": 0.25
+  },
+  {
+   "kind": "segment",
+   "from": [
+    3,
+    5.4
+   ],
+   "to": [
+    3,
+    2.6
+   ],
+   "style": "dashed"
+  },
+  {
+   "kind": "segment",
+   "from": [
+    4.155,
+    3.0
+   ],
+   "to": [
+    4.155,
+    1.0
+   ],
+   "style": "dashed"
+  },
+  {
+   "kind": "ray",
+   "points": [
+    [
+     1.2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4.155,
+     2
+    ],
+    [
+     4.7,
+     0
+    ]
+   ]
+  },
+  {
+   "kind": "angle",
+   "vertex": [
+    3,
+    4
+   ],
+   "from": [
+    3,
+    5.4
+   ],
+   "to": [
+    1.2,
+    6
+   ],
+   "label": "$\\theta_1$",
+   "r": 0.8
+  },
+  {
+   "kind": "angle",
+   "vertex": [
+    4.155,
+    2
+   ],
+   "from": [
+    4.155,
+    1.0
+   ],
+   "to": [
+    4.7,
+    0
+   ],
+   "r": 0.7
+  },
+  {
+   "kind": "text",
+   "at": [
+    1.25,
+    5.95
+   ],
+   "text": "P",
+   "pos": "auto",
+   "off": 3
+  },
+  {
+   "kind": "text",
+   "at": [
+    4.55,
+    1.15
+   ],
+   "text": "$\\theta_2$",
+   "pos": "e",
+   "off": 2
+  }
+ ]
+}

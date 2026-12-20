@@ -1,0 +1,13 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "circle",
+      "center": [
+        0,
+        0
+      ],
+      "r": -1
+    }
+  ]
+}

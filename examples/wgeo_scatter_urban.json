@@ -1,0 +1,5 @@
+{"type":"chart","kind":"scatter","width_mm":54,"height_mm":46,"xlim":[0,100],"ylim":[0,100],
+ "xticks":[0,20,40,60,80,100],"yticks":[0,20,40,60,80,100],"grid":"both","diag":true,
+ "xlabel":"1970년 도시화율","ylabel":"2020년 도시화율","y_stack":true,"xunit":"(%)","yunit":"(%)",
+ "points":[{"x":22,"y":46,"label":"(가)"},{"x":38,"y":62,"label":"(나)"},{"x":56,"y":87,"label":"(다)"},
+           {"x":74,"y":83,"label":"(라)"},{"x":12,"y":25,"label":"(마)"}]}

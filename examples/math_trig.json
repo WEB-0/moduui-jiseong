@@ -1,0 +1,87 @@
+{
+ "type": "graph",
+ "width_mm": 74,
+ "xlim": [
+  -0.4,
+  "2*pi+0.5"
+ ],
+ "ylim": [
+  -2.8,
+  2.8
+ ],
+ "aspect": "auto",
+ "height_mm": 34,
+ "elements": [
+  {
+   "kind": "function",
+   "expr": "2*sin(x - pi/6)",
+   "domain": [
+    0,
+    "2*pi"
+   ],
+   "label": "$y=2\\sin\\left(x-\\frac{\\pi}{6}\\right)$",
+   "label_at": [
+    3.4,
+    -1.5
+   ],
+   "label_pos": "w"
+  },
+  {
+   "kind": "asymptote",
+   "y": 1,
+   "xrange": [
+    0,
+    "2*pi"
+   ]
+  },
+  {
+   "kind": "guides",
+   "at": [
+    "2*pi/3",
+    2
+   ],
+   "xlabel": "$\\frac{2}{3}\\pi$",
+   "ylabel": "$2$"
+  },
+  {
+   "kind": "tick",
+   "axis": "x",
+   "at": "2*pi",
+   "label": "$2\\pi$",
+   "mark": true,
+   "pos": "n"
+  },
+  {
+   "kind": "tick",
+   "axis": "y",
+   "at": 1,
+   "label": "$1$"
+  },
+  {
+   "kind": "point",
+   "intersect": [
+    "2*sin(x-pi/6)",
+    "1"
+   ],
+   "bracket": [
+    0.1,
+    1.5
+   ],
+   "label": "A",
+   "pos": "nw"
+  },
+  {
+   "kind": "point",
+   "intersect": [
+    "2*sin(x-pi/6)",
+    "1"
+   ],
+   "bracket": [
+    2,
+    3.5
+   ],
+   "label": "B",
+   "pos": "ne"
+  }
+ ]
+}

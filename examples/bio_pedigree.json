@@ -1,0 +1,12 @@
+{"type":"pedigree","width_mm":74,
+ "individuals":{
+  "1":{"sex":"M","gen":1,"x":1},"2":{"sex":"F","gen":1,"x":3,"affected":true},
+  "3":{"sex":"F","gen":1,"x":7},"4":{"sex":"M","gen":1,"x":9,"fill":"gray"},
+  "5":{"sex":"M","gen":2,"x":0.5,"affected":true},"6":{"sex":"F","gen":2,"x":2.5},
+  "7":{"sex":"M","gen":2,"x":5},"8":{"sex":"F","gen":2,"x":8,"fill":"gray"},
+  "9":{"sex":"F","gen":3,"x":5.5},"10":{"sex":"M","gen":3,"x":7.5,"affected":true}},
+ "couples":[["1","2"],["3","4"],["7","8"]],
+ "families":[{"parents":["1","2"],"kids":["5","6","7"]},{"parents":["3","4"],"kids":["8"]},{"parents":["7","8"],"kids":["9","10"]}],
+ "legend":[{"sex":"M","fill":"white","text":"정상 남자"},{"sex":"F","fill":"white","text":"정상 여자"},
+           {"sex":"M","fill":"black","text":"(가) 발현 남자"},{"sex":"F","fill":"black","text":"(가) 발현 여자"},
+           {"sex":"M","fill":"gray","text":"(나) 발현 남자"},{"sex":"F","fill":"gray","text":"(나) 발현 여자"}]}

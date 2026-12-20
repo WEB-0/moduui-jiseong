@@ -1,0 +1,1 @@
+{"type": "graph", "elements": [{"kind": "point", "intersect": ["x**2+1", "0"], "bracket": [-2, 2]}]}

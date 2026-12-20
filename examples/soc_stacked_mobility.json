@@ -1,0 +1,4 @@
+{"type":"chart","kind":"stacked","width_mm":62,"height_mm":44,"percent":true,"value_labels":true,
+ "categories":["갑국","을국"],
+ "series":[{"name":"상승 이동","values":[30,15]},{"name":"수평 이동","values":[45,40]},{"name":"하강 이동","values":[25,45]}],
+ "yunit":"(%)","yticks":[0,25,50,75,100],"legend_loc":"center left","legend_anchor":[1.02,0.5],"legend_ncol":1,"bar_width":0.5}

@@ -1,0 +1,21 @@
+{
+  "type": "pedigree",
+  "individuals": {
+    "1": {
+      "sex": "Z",
+      "gen": 1,
+      "x": 1
+    },
+    "2": {
+      "sex": "M",
+      "gen": 1,
+      "x": 4
+    }
+  },
+  "couples": [
+    [
+      "1",
+      "2"
+    ]
+  ]
+}

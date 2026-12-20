@@ -1,0 +1,4 @@
+interface:
+  display_name: "수능 문항과 삽화"
+  short_description: "수능형 문항과 그림을 만들어 한글과 Word에 실제 크기로 삽입합니다"
+  default_prompt: "$suneung-figure-docs 그래프가 있는 수학 4점 문항 2개를 만들고 해설과 함께 한글과 Word로 저장해 줘."

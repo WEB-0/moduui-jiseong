@@ -1,0 +1,1 @@
+{"type": "graph", "elements": [{"kind": "function", "expr": "__import__('os').system('ls')"}]}

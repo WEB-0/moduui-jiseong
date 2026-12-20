@@ -1,0 +1,110 @@
+{
+  "type": "graph",
+  "width_mm": 68,
+  "xlim": [
+    31,
+    35
+  ],
+  "ylim": [
+    0,
+    30
+  ],
+  "aspect": "auto",
+  "height_mm": 48,
+  "axes": {
+    "style": "box",
+    "xticks": [
+      32,
+      33,
+      34
+    ],
+    "yticks": [
+      0,
+      10,
+      20,
+      30
+    ],
+    "xlabel": "염분(psu)",
+    "ylabel": "수온(℃)"
+  },
+  "elements": [
+    {
+      "kind": "function",
+      "expr": "14*(x-31.2) - 1.2*(x-31.2)**2",
+      "domain": [
+        31.2,
+        35
+      ],
+      "style": "dashed"
+    },
+    {
+      "kind": "function",
+      "expr": "14*(x-32.2) - 1.2*(x-32.2)**2",
+      "domain": [
+        32.2,
+        35
+      ],
+      "style": "dashed"
+    },
+    {
+      "kind": "function",
+      "expr": "14*(x-33.2) - 1.2*(x-33.2)**2",
+      "domain": [
+        33.2,
+        35
+      ],
+      "style": "dashed"
+    },
+    {
+      "kind": "text",
+      "at": [
+        34.95,
+        2.7
+      ],
+      "text": "등밀도선",
+      "pos": "w",
+      "size": 7.5
+    },
+    {
+      "kind": "point",
+      "at": [
+        32.3,
+        24
+      ],
+      "label": "A(8월)",
+      "pos": "auto"
+    },
+    {
+      "kind": "point",
+      "at": [
+        33.4,
+        25.0
+      ],
+      "fill": "open",
+      "label": "B(8월)",
+      "pos": "w",
+      "off": 5
+    },
+    {
+      "kind": "point",
+      "at": [
+        32.6,
+        8
+      ],
+      "label": "A(2월)",
+      "pos": "sw",
+      "off": 3.5
+    },
+    {
+      "kind": "point",
+      "at": [
+        34.2,
+        12
+      ],
+      "fill": "open",
+      "label": "B(2월)",
+      "pos": "se",
+      "off": 3.5
+    }
+  ]
+}

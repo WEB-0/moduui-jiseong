@@ -1,0 +1,22 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "function",
+      "expr": "1/x"
+    },
+    {
+      "kind": "point",
+      "intersect": [
+        "0",
+        "1/x"
+      ],
+      "bracket": [
+        -1,
+        1
+      ],
+      "label": "P",
+      "pos": "auto"
+    }
+  ]
+}

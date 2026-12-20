@@ -1,0 +1,39 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "line",
+      "through": [
+        [
+          -2,
+          -2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "xrange": [
+        -3,
+        3
+      ]
+    },
+    {
+      "kind": "text",
+      "at": [
+        2,
+        2
+      ],
+      "text": "A"
+    }
+  ],
+  "axes": null,
+  "xlim": [
+    -1,
+    1
+  ],
+  "ylim": [
+    -1,
+    1
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "function",
+      "expr": "x",
+      "domain": [
+        -2,
+        2
+      ],
+      "open_ends": [
+        2
+      ],
+      "closed_ends": [
+        2
+      ]
+    }
+  ]
+}

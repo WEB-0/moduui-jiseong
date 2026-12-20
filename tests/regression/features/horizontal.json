@@ -1,0 +1,8 @@
+{
+  "version": 1, "type": "chart", "kind": "bar", "lang": "en",
+  "width_mm": 100, "height_mm": 56, "title": "Time Spent Reading by Group",
+  "horizontal": true, "categories": ["Group A","Group B","Group C"],
+  "series":[{"name":"2024","values":[28,42,33]},{"name":"2025","values":[37,47,40],"hatch":"////"}],
+  "xlim":[0,65],"xticks":[0,20,40,60],"xunit":"(min)","grid":"x",
+  "legend_loc":"lower right", "legend_ncol":1,"source":"* Illustrative data","source_off":22
+}

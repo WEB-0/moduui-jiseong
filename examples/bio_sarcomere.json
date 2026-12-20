@@ -1,0 +1,72 @@
+{
+ "type": "graph",
+ "width_mm": 66,
+ "xlim": [
+  -0.5,
+  10.5
+ ],
+ "ylim": [
+  -2.4,
+  3.6
+ ],
+ "aspect": "equal",
+ "axes": null,
+ "elements": [
+  {
+   "kind": "sarcomere",
+   "at": [
+    0,
+    0
+   ],
+   "L": 10,
+   "A": 5,
+   "actin": 3.6,
+   "h": 2.0,
+   "bracket": [
+    [
+     2.5,
+     7.5,
+     "A대"
+    ],
+    [
+     3.6,
+     6.4,
+     "H대"
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "at": [
+    0,
+    -1.15
+   ],
+   "text": "Z선",
+   "pos": "s",
+   "size": 8
+  },
+  {
+   "kind": "text",
+   "at": [
+    10,
+    -1.15
+   ],
+   "text": "Z선",
+   "pos": "s",
+   "size": 8
+  },
+  {
+   "kind": "dim",
+   "from": [
+    0,
+    -1.9
+   ],
+   "to": [
+    10,
+    -1.9
+   ],
+   "label": "$L$",
+   "label_pos": "s"
+  }
+ ]
+}

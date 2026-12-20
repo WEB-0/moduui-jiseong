@@ -1,0 +1,1 @@
+{"type": "graph", "axes": null, "xlim": [0, 4], "ylim": [0, 2], "elements": [{"kind": "arrow", "from": [0, 1], "to": [4, 1]}, {"kind": "text", "at": [2, 1], "text": "F", "pos": "c"}]}

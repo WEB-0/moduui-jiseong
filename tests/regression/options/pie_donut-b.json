@@ -1,0 +1,9 @@
+{
+  "type": "chart",
+  "kind": "pie",
+  "values": [
+    35,
+    65
+  ],
+  "donut": 0.8
+}

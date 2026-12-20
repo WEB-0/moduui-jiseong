@@ -1,0 +1,156 @@
+{
+ "type": "graph",
+ "width_mm": 60,
+ "xlim": [
+  0,
+  10
+ ],
+ "ylim": [
+  -90,
+  45
+ ],
+ "aspect": "auto",
+ "height_mm": 38,
+ "axes": {
+  "x": "시간",
+  "y": "막전위(mV)",
+  "y_stack": true,
+  "at": [
+   0,
+   -90
+  ]
+ },
+ "elements": [
+  {
+   "kind": "band",
+   "x": [
+    2.2,
+    3.2
+   ],
+   "y": [
+    -90,
+    40
+   ],
+   "fill": "light",
+   "label": "자극",
+   "label_pos": "n"
+  },
+  {
+   "kind": "smooth",
+   "points": [
+    [
+     0,
+     -70
+    ],
+    [
+     2.4,
+     -70
+    ],
+    [
+     3.0,
+     -55
+    ],
+    [
+     3.5,
+     30
+    ],
+    [
+     4.1,
+     -20
+    ],
+    [
+     4.7,
+     -80
+    ],
+    [
+     5.6,
+     -72
+    ],
+    [
+     10,
+     -70
+    ]
+   ],
+   "corners": []
+  },
+  {
+   "kind": "smooth",
+   "points": [
+    [
+     0,
+     -70
+    ],
+    [
+     2.4,
+     -70
+    ],
+    [
+     3.2,
+     -60
+    ],
+    [
+     4.0,
+     -66
+    ],
+    [
+     10,
+     -70
+    ]
+   ],
+   "style": "dashed"
+  },
+  {
+   "kind": "tick",
+   "axis": "y",
+   "at": -70,
+   "label": "$-70$",
+   "axes_at": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "tick",
+   "axis": "y",
+   "at": 0,
+   "label": "$0$",
+   "axes_at": [
+    0,
+    0
+   ],
+   "mark": true
+  },
+  {
+   "kind": "segment",
+   "from": [
+    0,
+    -70
+   ],
+   "to": [
+    10,
+    -70
+   ],
+   "style": "dashed",
+   "lw": 0.35
+  },
+  {
+   "kind": "legend",
+   "at": [
+    5.6,
+    35
+   ],
+   "items": [
+    {
+     "style": "solid",
+     "text": "A"
+    },
+    {
+     "style": "dashed",
+     "text": "B"
+    }
+   ],
+   "gap": 2.0,
+   "sample": 0.8
+  }
+ ]
+}

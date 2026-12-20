@@ -1,0 +1,17 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "point",
+      "at": [
+        1,
+        1
+      ],
+      "label": ""
+    }
+  ],
+  "xlim": [
+    1,
+    1
+  ]
+}

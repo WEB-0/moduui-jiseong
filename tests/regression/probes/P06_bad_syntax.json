@@ -1,0 +1,9 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "function",
+      "expr": "x+"
+    }
+  ]
+}

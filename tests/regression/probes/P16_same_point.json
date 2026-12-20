@@ -1,0 +1,22 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "point",
+      "at": [
+        1,
+        1
+      ],
+      "label": ""
+    },
+    {
+      "kind": "text",
+      "at": [
+        1,
+        1
+      ],
+      "text": "A"
+    }
+  ],
+  "axes": null
+}

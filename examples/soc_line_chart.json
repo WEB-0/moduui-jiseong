@@ -1,0 +1,4 @@
+{"type":"chart","kind":"line","width_mm":72,"height_mm":50,
+ "categories":["2000","2005","2010","2015","2020"],
+ "series":[{"name":"(가) 지역","values":[38,35,31,27,24]},{"name":"(나) 지역","values":[12,15,19,24,29]}],
+ "ylim":[0,45],"yticks":[0,15,30,45],"ylabel":"(%)","legend_loc":"upper center","source":"* 가상 자료임"}

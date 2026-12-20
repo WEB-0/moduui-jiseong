@@ -1,0 +1,15 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "field",
+      "at": [
+        0,
+        0
+      ],
+      "w": 2,
+      "h": 2,
+      "spacing": 0
+    }
+  ]
+}

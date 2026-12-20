@@ -1,0 +1,24 @@
+name: 출력 오류
+description: 그림, 글꼴, 잘림, 설치 문제를 알려 주세요.
+title: "[오류] "
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: 운영체제와 앱 또는 Python 버전
+      placeholder: Windows 11, 한글 2024
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 문제가 생긴 예제와 재현 순서
+      description: 창작 예제만 사용하고 실제 시험지, 사용자 이름, 파일 경로 등은 가려 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 예상 결과와 실제로 본 차이
+    validations:
+      required: true

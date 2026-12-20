@@ -1,0 +1,14 @@
+{
+  "type": "graph",
+  "elements": [
+    {
+      "kind": "point",
+      "at": [
+        1,
+        1
+      ],
+      "label": "A",
+      "pos": "nn"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+ "type": "graph",
+ "width_mm": 56,
+ "xlim": [
+  0,
+  10
+ ],
+ "ylim": [
+  0,
+  10
+ ],
+ "aspect": "auto",
+ "height_mm": 46,
+ "axes": {
+  "x": "수량",
+  "y": "가격",
+  "origin": "O"
+ },
+ "elements": [
+  {
+   "kind": "line",
+   "through": [
+    [
+     1,
+     9
+    ],
+    [
+     9,
+     1
+    ]
+   ],
+   "xrange": [
+    1,
+    9
+   ],
+   "label": "$D$",
+   "label_at": [
+    9,
+    1
+   ]
+  },
+  {
+   "kind": "line",
+   "through": [
+    [
+     3,
+     9
+    ],
+    [
+     10,
+     2
+    ]
+   ],
+   "xrange": [
+    3,
+    9.6
+   ],
+   "style": "dashed",
+   "label": "$D'$",
+   "label_at": [
+    9.6,
+    2.4
+   ]
+  },
+  {
+   "kind": "line",
+   "through": [
+    [
+     1,
+     1
+    ],
+    [
+     9,
+     9
+    ]
+   ],
+   "xrange": [
+    1,
+    9
+   ],
+   "label": "$S$",
+   "label_at": [
+    9,
+    9
+   ]
+  },
+  {
+   "kind": "point",
+   "intersect": [
+    "10-x",
+    "x"
+   ],
+   "bracket": [
+    1,
+    9
+   ],
+   "label": "E",
+   "pos": "s"
+  },
+  {
+   "kind": "point",
+   "intersect": [
+    "12-x",
+    "x"
+   ],
+   "bracket": [
+    1,
+    9.6
+   ],
+   "label": "E'",
+   "pos": "auto"
+  },
+  {
+   "kind": "arrow",
+   "from": [
+    5.6,
+    3.6
+   ],
+   "to": [
+    6.6,
+    4.4
+   ]
+  }
+ ]
+}

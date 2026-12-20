@@ -1,0 +1,22 @@
+name: 문항 검토
+description: 다른 풀이, 모호한 조건, 단위나 정답 오류를 알려 주세요.
+title: "[검토] "
+body:
+  - type: input
+    id: item
+    attributes:
+      label: 예제 경로 또는 제목과 문항 번호
+      placeholder: axon-pair.json 2번
+    validations:
+      required: true
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: 직접 풀어 본 결과나 모호한 부분
+      description: 공개된 예제를 기준으로 계산이나 판단 근거를 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: rewrite
+    attributes:
+      label: 제안하는 수정 문구 또는 추가 조건
