@@ -143,6 +143,34 @@ class DocumentTest(unittest.TestCase):
         self.assertEqual(build(self.src, teacher)["planned_pages"], 3)
         self.assertEqual(read_json(teacher / "exam.json"), self.exam)
 
+    def test_selected_questions_reorder_pictures_and_solutions(self):
+        self.exam["items"] += [
+            {"subject": "수학", "ask": "2 + 2의 값은?", "answer": 4, "why": "합은 4다."},
+            {"subject": "수학", "ask": "1 + 2의 값은?", "answer": 3, "why": "합은 3이다."},
+            self.q,
+        ]
+        save_json(self.src, self.exam)
+        report = build(self.src, self.dst, selection="3, 1 - 2")
+        self.assertEqual(report["questions"], 3)
+        self.assertEqual(list(report["figures"]), ["Q02"])
+        spec = load_exam(self.dst / "exam.json")
+        self.assertEqual(spec["items"], [self.exam["items"][i] for i in (2, 0, 1)])
+        keys = [text for kind, text in plan(spec, self.dst)["pages"][-1] if kind == "key"]
+        self.assertEqual([key.split()[:3] for key in keys], [
+            ["01", "수학", "3"], ["02", "확률과", "통계"], ["03", "수학", "4"]
+        ])
+        self.assertIn("②", keys[1])
+        for ext in ("docx", "hwpx"):
+            self.assertEqual(list(report[ext]["images"]), ["Q02"])
+
+    def test_reject_invalid_selection_before_writing(self):
+        self.exam["items"].append(self.q)
+        save_json(self.src, self.exam)
+        for value in ("", "0", "3", "2-1", "1-3", "1,", "1,,2", "1-2,2", "A", "-1"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                build(self.src, self.dst, selection=value)
+            self.assertFalse(self.dst.exists())
+
     def test_no_figure_and_short_answer(self):
         self.exam["items"] = [
             {
