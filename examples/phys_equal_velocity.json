@@ -1,0 +1,19 @@
+{
+  "type": "graph",
+  "width_mm": 68,
+  "xlim": [-0.4, 7.2],
+  "ylim": [-0.6, 9.5],
+  "axes": {
+    "x": "시간(s)",
+    "y": "속도(m/s)",
+    "y_stack": true,
+    "origin": "0"
+  },
+  "elements": [
+    {"kind": "function", "expr": "8-x", "domain": [0, 6], "label": "A", "label_at": 6, "label_pos": "e"},
+    {"kind": "function", "expr": "2+x", "domain": [0, 6], "label": "B", "label_at": 6, "label_pos": "e"},
+    {"kind": "tick", "axis": "y", "at": 2, "label": "2", "mark": true},
+    {"kind": "tick", "axis": "y", "at": 8, "label": "8", "mark": true},
+    {"kind": "guides", "at": [6, 8], "xlabel": "6", "to_y": false}
+  ]
+}
