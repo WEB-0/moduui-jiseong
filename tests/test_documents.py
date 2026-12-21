@@ -3,6 +3,7 @@
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -201,6 +202,29 @@ class DocumentTest(unittest.TestCase):
         self.rejection()
         self.q["choices"].pop()
         self.rejection()
+
+    def test_choices_reject_invisible_and_equivalent_text(self):
+        for value in (
+            unicodedata.normalize("NFD", "수학"),
+            "수 학",
+            "수\u200b학",
+            "수\ufeff학",
+            "수\u2060학",
+            "수\u00ad학",
+            "\ufeff",
+            " \u200b ",
+        ):
+            with self.subTest(value=value):
+                self.q["choices"] = ["수학", value, "과학", "음악", "역사"]
+                save_json(self.src, self.exam)
+                with self.assertRaisesRegex(ValueError, "1번 .*선택지"):
+                    load_exam(self.src)
+
+    def test_choice_comparison_preserves_math_and_original_text(self):
+        choices = ["x2", "x²", "x₁", "x1", unicodedata.normalize("NFD", "없음")]
+        self.q["choices"] = choices
+        save_json(self.src, self.exam)
+        self.assertEqual(load_exam(self.src)["items"][0]["choices"], choices)
 
     def test_outside_reference(self):
         self.q["figure"] = "../표.json"

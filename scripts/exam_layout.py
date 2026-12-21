@@ -120,9 +120,19 @@ def load_exam(path):
         if "choices" in q:
             ch = q["choices"]
             require(isinstance(ch, list) and len(ch) == 5, prefix + "choices는 다섯 개")
-            for t in ch:
+            seen = {}
+            for label, t in zip(letters, ch):
                 text_field(t, prefix + "선택지", 500)
-            require(len({"".join(t.split()) for t in ch}) == 5, prefix + "중복 선택지")
+                # 비교할 때만 공백과 보이지 않는 줄바꿈 기호를 지운다.
+                # NFC는 분해된 한글을 합치면서 x²와 x2의 차이를 유지한다.
+                visible = re.sub(r"[\s\u00ad\u200b\u2060\ufeff]", "", t)
+                key = unicodedata.normalize("NFC", visible)
+                require(key, prefix + f"빈 선택지 {label}")
+                if key in seen:
+                    raise ValueError(
+                        prefix + f"중복 선택지 {seen[key]}, {label}"
+                    )
+                seen[key] = label
             if "answer" in q or spec["solutions"]:
                 require(
                     type(q.get("answer")) is int and 1 <= q["answer"] <= 5,
