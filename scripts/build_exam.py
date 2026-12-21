@@ -1,6 +1,7 @@
 """문항 JSON 하나로 HWPX와 DOCX를 만들고, 삽입한 그림과 본문을 검증한다."""
 
 import argparse
+import re
 import subprocess
 import sys
 import tempfile
@@ -41,7 +42,27 @@ def render(spec, folder, guarded):
             raise ValueError(f"{key} 그림 생성 실패 — {e}") from e
 
 
-def build(source, destination, guarded=False, *, student=False):
+def select_questions(items, selection):
+    """1부터 시작하는 문항 번호와 범위를 지정한 순서대로 선택한다."""
+    chosen = []
+    seen = set()
+    for part in selection.split(","):
+        match = re.fullmatch(r"([0-9]{1,3})(?:\s*-\s*([0-9]{1,3}))?", part.strip())
+        require(match, "--items에는 3,1-2처럼 문항 번호와 범위를 적으세요.")
+        first = int(match[1])
+        last = int(match[2] or match[1])
+        require(
+            1 <= first <= last <= len(items),
+            f"문항 범위 {part.strip()} 오류. 1~{len(items)}번 안에서 작은 번호부터 지정하세요.",
+        )
+        for number in range(first, last + 1):
+            require(number not in seen, f"{number}번 문항을 중복 지정했습니다.")
+            seen.add(number)
+            chosen.append(items[number - 1])
+    return chosen
+
+
+def build(source, destination, guarded=False, *, student=False, selection=None):
     from exam_formats import hancom, word
 
     dest = Path(destination).absolute()
@@ -50,6 +71,8 @@ def build(source, destination, guarded=False, *, student=False):
         "기존 폴더를 덮어쓰지 않습니다. 새 출력 폴더 이름을 지정하세요.",
     )
     spec = load_exam(source)
+    if selection is not None:
+        spec["items"] = select_questions(spec["items"], selection)
     if student:
         spec["solutions"] = False
     if not spec["solutions"]:
@@ -89,8 +112,15 @@ def main():
         action="store_true",
         help="원본은 유지하고 정답·해설·해설 소제목을 뺀 학생용 문서 생성",
     )
+    parser.add_argument(
+        "--items",
+        metavar="N,M-K",
+        help="원본에서 고를 문항 번호 또는 범위. 예를 들어 5,2-4는 5·2·3·4번 순서",
+    )
     args = parser.parse_args()
-    result = build(args.input, args.out, args.guarded, student=args.student)
+    result = build(
+        args.input, args.out, args.guarded, student=args.student, selection=args.items
+    )
     print(
         f"OK {result['questions']}문항, 그림 {len(result['figures'])}개, {result['paper']} 예상 {result['planned_pages']}쪽. HWPX·DOCX 내부 검사 통과"
     )

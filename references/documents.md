@@ -25,6 +25,17 @@ python scripts/check_exam.py ./out/student
 
 `--student`는 입력을 검증한 뒤 이번 출력에만 `solutions: false`를 적용한다. 학생용 HWPX와 DOCX에 해설 쪽을 붙이지 않고 출력용 `exam.json`에서도 각 문항의 `answer`, `why`, `topic`을 뺀다. 원본의 지문·그림 안에 직접 쓴 답은 그대로 남으므로 학생에게 나눠 줄 문서를 먼저 읽어 본다.
 
+### 문항을 골라 연습지 만들기
+
+원본의 문항 번호를 1부터 세어 `--items`에 적는다. 쉼표로 구분한 순서를 지키며 `2-4`는 2·3·4번을 모두 포함한다. 예를 들어 다음 두 명령은 원본의 5·2·3·4번을 같은 순서로 뽑아 교사용과 학생용을 만든다.
+
+```bash
+python scripts/build_exam.py examples/documents/subjects24.json ./out/teacher-short --items 5,2-4
+python scripts/build_exam.py examples/documents/subjects24.json ./out/student-short --items 5,2-4 --student
+```
+
+원본 JSON 전체의 형식을 확인한 다음 선택한 문항만 렌더링한다. 문항·그림 파일·해설의 번호를 1부터 다시 매긴다. 지문에 직접 쓴 다른 문항의 번호는 바뀌지 않는다. 범위 밖 번호, 중복 번호, 거꾸로 쓴 범위와 빈 항목은 오류로 처리한다.
+
 ## 입력
 
 UTF-8 JSON 객체 하나를 쓴다. 전체 16 MiB 이내, 1~100문항이다. 다음 예시는 단답형이다.
