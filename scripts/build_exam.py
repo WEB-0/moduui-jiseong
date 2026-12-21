@@ -41,7 +41,7 @@ def render(spec, folder, guarded):
             raise ValueError(f"{key} 그림 생성 실패 — {e}") from e
 
 
-def build(source, destination, guarded=False):
+def build(source, destination, guarded=False, *, student=False):
     from exam_formats import hancom, word
 
     dest = Path(destination).absolute()
@@ -50,6 +50,8 @@ def build(source, destination, guarded=False):
         "기존 폴더를 덮어쓰지 않습니다. 새 출력 폴더 이름을 지정하세요.",
     )
     spec = load_exam(source)
+    if student:
+        spec["solutions"] = False
     if not spec["solutions"]:
         for q in spec["items"]:
             for field in ("answer", "why", "topic"):
@@ -82,8 +84,13 @@ def main():
         action="store_true",
         help="외부 명세의 렌더링 시간과 메모리 제한 (macOS/Linux)",
     )
+    parser.add_argument(
+        "--student",
+        action="store_true",
+        help="원본은 유지하고 정답·해설·해설 소제목을 뺀 학생용 문서 생성",
+    )
     args = parser.parse_args()
-    result = build(args.input, args.out, args.guarded)
+    result = build(args.input, args.out, args.guarded, student=args.student)
     print(
         f"OK {result['questions']}문항, 그림 {len(result['figures'])}개, {result['paper']} 예상 {result['planned_pages']}쪽. HWPX·DOCX 내부 검사 통과"
     )

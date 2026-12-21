@@ -14,6 +14,17 @@ python scripts/check_exam.py ./out/practice
 
 한글 렌더링에 쓸 명조 글꼴이 필요하다. 검증 환경에는 나눔명조, 나눔고딕, Times New Roman이 있었다. 본문은 일반 문자열로 편집할 수 있다. 글꼴 대체와 응용 프로그램에 따라 줄바꿈이 달라질 수 있다. 그림 속 글자와 수식은 픽셀로 들어간다. 수정할 때는 `exam.json`의 해당 문항을 고쳐 새 경로로 빌드한다. 외부 JSON은 macOS·Linux에서 `--guarded`를 붙여 그림마다 자원 사용을 제한한다.
 
+### 학생용과 교사용 분리
+
+정답과 해설을 작성한 원본 하나로 두 가지를 만들 수 있다. 위의 기본 명령으로 교사용을 만들고 다른 경로에 학생용을 저장한다.
+
+```bash
+python scripts/build_exam.py examples/documents/sample.json ./out/student --student
+python scripts/check_exam.py ./out/student
+```
+
+`--student`는 입력을 검증한 뒤 이번 출력에만 `solutions: false`를 적용한다. 학생용 HWPX와 DOCX에 해설 쪽을 붙이지 않고 출력용 `exam.json`에서도 각 문항의 `answer`, `why`, `topic`을 뺀다. 원본의 지문·그림 안에 직접 쓴 답은 그대로 남으므로 학생에게 나눠 줄 문서를 먼저 읽어 본다.
+
 ## 입력
 
 UTF-8 JSON 객체 하나를 쓴다. 전체 16 MiB 이내, 1~100문항이다. 다음 예시는 단답형이다.
