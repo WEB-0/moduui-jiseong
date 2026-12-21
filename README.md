@@ -46,7 +46,13 @@ python scripts/check_exam.py output/first
 | `output/first/figures/` | 각 그림의 조건과 SVG·PNG 파일 |
 | `output/first/report.json` | 그림의 실제 삽입 크기, 축소 여부, 문서 내부 검사 결과 |
 
-다시 실행할 때는 새 출력 폴더명을 쓰세요. 문제만 만들려면 입력 JSON의 최상위에 `"solutions": false`를 지정합니다. [간단한 표 예제](examples/documents/sample.json) · [과목별 24문항](examples/documents/subjects24.json) · [입력 형식](references/documents.md)
+원본을 그대로 두고 학생용 문제지만 만들려면 `--student`를 붙여 새 폴더에 저장하세요.
+
+```bash
+python scripts/build_exam.py examples/documents/axon-pair.json output/student --student
+```
+
+입력 JSON의 최상위에 `"solutions": false`를 지정해 두면 항상 학생용으로 만듭니다. [간단한 표 예제](examples/documents/sample.json) · [과목별 24문항](examples/documents/subjects24.json) · [입력 형식](references/documents.md)
 
 그림만 필요하면 아래 명령으로 두 곡선 사이의 넓이를 나타낸 SVG와 PNG를 만듭니다.
 

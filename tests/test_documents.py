@@ -1,5 +1,6 @@
 """End-to-end tests for document generation. All output is temporary."""
 
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -107,6 +108,40 @@ class DocumentTest(unittest.TestCase):
                 self.assertFalse(
                     any("해설확인전용".encode() in z.read(n) for n in z.namelist())
                 )
+
+    def test_student_flag_preserves_teacher_source(self):
+        self.exam["solutions"] = True
+        self.exam["items"].append(
+            {
+                "subject": "국어",
+                "ask": "주어진 문장의 서술어는?",
+                "answer": "정답확인전용",
+                "why": "풀이확인전용",
+                "topic": "주제확인전용",
+            }
+        )
+        save_json(self.src, self.exam)
+        original = self.src.read_bytes()
+        subprocess.run(
+            [sys.executable, ROOT / "scripts/build_exam.py", self.src, self.dst, "--student"],
+            capture_output=True,
+            check=True,
+        )
+        self.assertEqual(self.src.read_bytes(), original)
+        student = load_exam(self.dst / "exam.json")
+        self.assertFalse(student["solutions"])
+        for item in student["items"]:
+            self.assertFalse({"answer", "why", "topic"}.intersection(item))
+        report = read_json(self.dst / "report.json")
+        self.assertEqual(report["planned_pages"], 2)
+        for ext in ("hwpx", "docx"):
+            self.assertIn("Q01", report[ext]["images"])
+            with ZipFile(self.dst / ("exam." + ext)) as z:
+                for name in z.namelist():
+                    self.assertNotIn("확인전용".encode(), z.read(name))
+        teacher = self.base / "교사용"
+        self.assertEqual(build(self.src, teacher)["planned_pages"], 3)
+        self.assertEqual(read_json(teacher / "exam.json"), self.exam)
 
     def test_no_figure_and_short_answer(self):
         self.exam["items"] = [
