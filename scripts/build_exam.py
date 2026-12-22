@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from pathlib import Path
 
 from check_exam import verify
@@ -62,7 +63,24 @@ def select_questions(items, selection):
     return chosen
 
 
-def build(source, destination, guarded=False, *, student=False, selection=None):
+def select_subjects(items, subjects):
+    """과목명을 한글 정규화한 뒤 원본 문항 순서대로 골라낸다."""
+    def key(name):
+        return unicodedata.normalize("NFC", name.strip())
+
+    wanted = {key(name) for name in subjects}
+    require(wanted and "" not in wanted, "과목 이름을 입력하세요.")
+    available = {key(q["subject"]) for q in items}
+    missing = wanted - available
+    if missing:
+        raise ValueError(
+            "원본에 없는 과목 " + ", ".join(sorted(missing))
+            + ". 선택 가능한 과목은 " + ", ".join(sorted(available)) + "입니다."
+        )
+    return [q for q in items if key(q["subject"]) in wanted]
+
+
+def build(source, destination, guarded=False, *, student=False, selection=None, subjects=None):
     from exam_formats import hancom, word
 
     dest = Path(destination).absolute()
@@ -71,6 +89,9 @@ def build(source, destination, guarded=False, *, student=False, selection=None):
         "기존 폴더를 덮어쓰지 않습니다. 새 출력 폴더 이름을 지정하세요.",
     )
     spec = load_exam(source)
+    require(selection is None or subjects is None, "--items와 --subject 중 하나만 지정하세요.")
+    if subjects is not None:
+        spec["items"] = select_subjects(spec["items"], subjects)
     if selection is not None:
         spec["items"] = select_questions(spec["items"], selection)
     if student:
@@ -112,14 +133,22 @@ def main():
         action="store_true",
         help="원본은 유지하고 정답·해설·해설 소제목을 뺀 학생용 문서 생성",
     )
-    parser.add_argument(
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
+        "--subject",
+        action="append",
+        metavar="과목명",
+        help="이 과목의 문항을 원본 순서대로 선택. 여러 과목은 --subject를 반복",
+    )
+    group.add_argument(
         "--items",
         metavar="N,M-K",
         help="원본에서 고를 문항 번호 또는 범위. 예를 들어 5,2-4는 5·2·3·4번 순서",
     )
     args = parser.parse_args()
     result = build(
-        args.input, args.out, args.guarded, student=args.student, selection=args.items
+        args.input, args.out, args.guarded,
+        student=args.student, selection=args.items, subjects=args.subject,
     )
     print(
         f"OK {result['questions']}문항, 그림 {len(result['figures'])}개, {result['paper']} 예상 {result['planned_pages']}쪽. HWPX·DOCX 내부 검사 통과"

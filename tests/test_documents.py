@@ -172,6 +172,41 @@ class DocumentTest(unittest.TestCase):
                 build(self.src, self.dst, selection=value)
             self.assertFalse(self.dst.exists())
 
+    def test_subjects_keep_source_order_and_match_hangul(self):
+        self.exam["items"].extend([
+            {"subject": "수학", "ask": "6 ÷ 2는?", "answer": 3, "why": "몫은 3이다."},
+            {"subject": "영어", "ask": "one의 뜻은?", "answer": "하나", "why": "수 1을 뜻한다."},
+            {"subject": "수학", "ask": "4 + 1은?", "answer": 5, "why": "합은 5다."},
+        ])
+        save_json(self.src, self.exam)
+        selected = ["수학", unicodedata.normalize("NFD", "확률과 통계"), "수학"]
+        report = build(self.src, self.dst, subjects=selected)
+        expected = [self.exam["items"][i] for i in (0, 1, 3)]
+        self.assertEqual(load_exam(self.dst / "exam.json")["items"], expected)
+        for ext in ("docx", "hwpx"):
+            self.assertEqual(list(report[ext]["images"]), ["Q01"])
+
+        student = self.base / "학생용"
+        subprocess.run(
+            [sys.executable, ROOT / "scripts/build_exam.py", self.src, student,
+             "--subject", "수학", "--subject", "확률과 통계", "--student"],
+            check=True, capture_output=True,
+        )
+        actual = load_exam(student / "exam.json")["items"]
+        self.assertEqual([q["ask"] for q in actual], [q["ask"] for q in expected])
+        self.assertTrue(all("answer" not in item and "why" not in item for item in actual))
+        self.assertEqual(read_json(self.src), self.exam)
+
+    def test_subject_errors_leave_no_partial_exam(self):
+        save_json(self.src, self.exam)
+        for subjects in (["확률과 통계", "통계"], ["  "], []):
+            with self.subTest(subjects=subjects), self.assertRaisesRegex(ValueError, "과목"):
+                build(self.src, self.dst, subjects=subjects)
+            self.assertFalse(self.dst.exists())
+        with self.assertRaisesRegex(ValueError, "--items"):
+            build(self.src, self.dst, selection="1", subjects=["확률과 통계"])
+        self.assertFalse(self.dst.exists())
+
     def test_no_figure_and_short_answer(self):
         self.exam["items"] = [
             {

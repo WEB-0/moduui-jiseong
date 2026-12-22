@@ -36,6 +36,16 @@ python scripts/build_exam.py examples/documents/subjects24.json ./out/student-sh
 
 원본 JSON 전체의 형식을 확인한 다음 선택한 문항만 렌더링한다. 문항·그림 파일·해설의 번호를 1부터 다시 매긴다. 지문에 직접 쓴 다른 문항의 번호는 바뀌지 않는다. 범위 밖 번호, 중복 번호, 거꾸로 쓴 범위와 빈 항목은 오류로 처리한다.
 
+### 과목별 연습지 만들기
+
+`--subject` 뒤에 문항의 `subject` 이름 전체를 적는다. 다음 예시에서 `--student`를 빼면 같은 문항으로 원본의 정답과 해설을 포함한 교사용을 만들 수 있다.
+
+```bash
+python scripts/build_exam.py examples/documents/subjects24.json ./out/math --subject "확률과 통계" --subject 미적분 --student
+```
+
+과목을 여러 번 적어도 각 문항은 원본 순서대로 한 번만 나온다. 이름 양끝의 공백과 한글 자모의 조합 차이는 무시한다. 한 과목이라도 찾지 못하면 선택 가능한 이름을 알려 주고 파일을 만들지 않는다. 문항 번호로 순서를 바꿀 때는 `--subject`를 빼고 `--items`를 쓴다.
+
 ## 입력
 
 UTF-8 JSON 객체 하나를 쓴다. 전체 16 MiB 이내, 1~100문항이다. 다음 예시는 단답형이다.
