@@ -60,6 +60,12 @@ python scripts/build_exam.py examples/documents/axon-pair.json output/student --
 python scripts/build_exam.py examples/documents/subjects24.json output/practice --items 5,2-4
 ```
 
+과목 이름으로도 문항을 고를 수 있습니다. 다음 명령은 24문항에서 확률과 통계, 미적분 문항만 골라 원래 순서대로 학생용 연습지를 만듭니다.
+
+```bash
+python scripts/build_exam.py examples/documents/subjects24.json output/math --subject "확률과 통계" --subject 미적분 --student
+```
+
 그림만 필요하면 아래 명령으로 두 곡선 사이의 넓이를 나타낸 SVG와 PNG를 만듭니다.
 
 ```bash
