@@ -43,11 +43,15 @@ def render(spec, folder, guarded):
             raise ValueError(f"{key} 그림 생성 실패 — {e}") from e
 
 
+# NFKC 전체 변환은 선택지 기호 ①까지 문항 번호 1로 바꾼다.
+_ITEM_SYMBOLS = str.maketrans("０１２３４５６７８９，、－–—~～〜", "0123456789,,------")
+
+
 def select_questions(items, selection):
     """1부터 시작하는 문항 번호와 범위를 지정한 순서대로 선택한다."""
     chosen = []
     seen = set()
-    for part in selection.split(","):
+    for part in selection.translate(_ITEM_SYMBOLS).split(","):
         match = re.fullmatch(r"([0-9]{1,3})(?:\s*-\s*([0-9]{1,3}))?", part.strip())
         require(match, "--items에는 3,1-2처럼 문항 번호와 범위를 적으세요.")
         first = int(match[1])
@@ -143,7 +147,7 @@ def main():
     group.add_argument(
         "--items",
         metavar="N,M-K",
-        help="원본에서 고를 문항 번호 또는 범위. 예를 들어 5,2-4는 5·2·3·4번 순서",
+        help="원본에서 고를 문항 번호 또는 범위. 예를 들어 5,2-4 또는 5,2~4는 5·2·3·4번 순서",
     )
     args = parser.parse_args()
     result = build(
