@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_exam import build
+from build_exam import build, select_questions
 from check_exam import package
 from exam_layout import load_exam, plan, read_json, save_json
 
@@ -164,10 +164,17 @@ class DocumentTest(unittest.TestCase):
         for ext in ("docx", "hwpx"):
             self.assertEqual(list(report[ext]["images"]), ["Q02"])
 
+    def test_pasted_question_ranges_keep_original_order(self):
+        items = self.exam["items"] + [{"ask": str(n)} for n in range(2, 6)]
+        for value in ("５，２～４", "5、2–4", "5, ２ ~ ４", "５,２－４", "5,2〜4"):
+            with self.subTest(value=value):
+                self.assertEqual(select_questions(items, value), [items[i] for i in (4, 1, 2, 3)])
+
     def test_reject_invalid_selection_before_writing(self):
         self.exam["items"].append(self.q)
         save_json(self.src, self.exam)
-        for value in ("", "0", "3", "2-1", "1-3", "1,", "1,,2", "1-2,2", "A", "-1"):
+        for value in ("", "0", "3", "2-1", "1-3", "1,", "1,,2", "1-2,2", "A", "-1",
+                      "２～１", "１，1", "１，，２", "１–３", "①", "1~~2", "1+2"):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 build(self.src, self.dst, selection=value)
             self.assertFalse(self.dst.exists())
