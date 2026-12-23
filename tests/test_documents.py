@@ -42,6 +42,20 @@ class DocumentTest(unittest.TestCase):
             cwd=self.base, capture_output=True, text=True,
         )
 
+    def test_quiz_limit(self):
+        self.exam["items"] = [dict(self.q, ask=f"질문 {i}") for i in range(1, 6)]
+        flags = ["--exclude-items", "3", "--shuffle-seed", "42"]
+        full = self.cli("--list-items", *flags).stdout.splitlines()
+        short = self.cli("--list-items", *flags, "--limit", "2")
+        self.assertEqual(short.stdout.splitlines(), full[:2])
+        for n in ("0", "-1", "5"):
+            self.assertNotEqual(self.cli(self.dst, *flags, "--limit", n).returncode, 0)
+            self.assertFalse(self.dst.exists())
+        result = self.cli(self.dst, *flags, "--limit", "2")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        items = read_json(self.dst / "exam.json")["items"]
+        self.assertEqual([q["ask"] for q in items], [x.split("] ")[1] for x in full[:2]])
+
     def test_seeded_order(self):
         self.exam["items"] = [dict(self.q, ask=f"질문 {i}") for i in range(1, 6)]
         flags = ["--exclude-items", "3", "--shuffle-seed", "42"]
