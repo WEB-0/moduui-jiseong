@@ -42,6 +42,21 @@ class DocumentTest(unittest.TestCase):
             cwd=self.base, capture_output=True, text=True,
         )
 
+    def test_seeded_order(self):
+        self.exam["items"] = [dict(self.q, ask=f"질문 {i}") for i in range(1, 6)]
+        flags = ["--exclude-items", "3", "--shuffle-seed", "42"]
+        preview = self.cli("--list-items", *flags)
+        self.assertEqual(preview.returncode, 0, preview.stderr)
+        order = [int(line.split(".")[0]) for line in preview.stdout.splitlines()]
+        self.assertCountEqual(order, [1, 2, 4, 5])
+        self.assertNotEqual(order, sorted(order))
+        result = self.cli(self.dst, "--student", *flags)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        items = read_json(self.dst / "exam.json")["items"]
+        self.assertEqual([q["ask"] for q in items], [f"질문 {i}" for i in order])
+        self.assertTrue(all("answer" not in q for q in items))
+        self.assertEqual(read_json(self.src), self.exam)
+
     def test_exclude_items(self):
         self.exam["items"] = [dict(self.q, ask=f"질문 {i}") for i in range(1, 5)]
         preview = self.cli("--list-items", "--exclude-items", "２～３")
