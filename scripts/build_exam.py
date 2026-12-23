@@ -67,21 +67,30 @@ def select_questions(items, selection):
     return chosen
 
 
+def subject_key(name):
+    return unicodedata.normalize("NFC", name.strip())
+
+
+def list_subjects(source):
+    groups = {}
+    for number, item in enumerate(load_exam(source)["items"], 1):
+        groups.setdefault(subject_key(item["subject"]), []).append(str(number))
+    for name, numbers in groups.items():
+        print(f"{name} ({len(numbers)}문항)  {','.join(numbers)}")
+
+
 def select_subjects(items, subjects):
     """과목명을 한글 정규화한 뒤 원본 문항 순서대로 골라낸다."""
-    def key(name):
-        return unicodedata.normalize("NFC", name.strip())
-
-    wanted = {key(name) for name in subjects}
+    wanted = {subject_key(name) for name in subjects}
     require(wanted and "" not in wanted, "과목 이름을 입력하세요.")
-    available = {key(q["subject"]) for q in items}
+    available = {subject_key(q["subject"]) for q in items}
     missing = wanted - available
     if missing:
         raise ValueError(
             "원본에 없는 과목 " + ", ".join(sorted(missing))
             + ". 선택 가능한 과목은 " + ", ".join(sorted(available)) + "입니다."
         )
-    return [q for q in items if key(q["subject"]) in wanted]
+    return [q for q in items if subject_key(q["subject"]) in wanted]
 
 
 def selected_items(items, selection, subjects):
@@ -166,7 +175,16 @@ def main():
         metavar="N,M-K",
         help="원본에서 고를 문항 번호 또는 범위. 예를 들어 5,2-4 또는 5,2~4는 5·2·3·4번 순서",
     )
+    parser.add_argument(
+        "--list-subjects", action="store_true", help="과목별 문항 수와 원본 번호만 출력",
+    )
     args = parser.parse_args()
+    if args.list_subjects:
+        if (args.out is not None or args.student or args.guarded or args.list_items
+                or args.items is not None or args.subject is not None):
+            parser.error("--list-subjects는 문항집 JSON만 지정하세요.")
+        list_subjects(args.input)
+        return
     if args.list_items:
         if args.out is not None or args.student or args.guarded:
             parser.error("--list-items는 출력 폴더, --student, --guarded와 함께 쓸 수 없습니다.")
