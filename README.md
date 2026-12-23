@@ -44,7 +44,8 @@ python scripts/check_exam.py output/first
 | --- | --- |
 | `output/first/exam.hwpx` · `exam.docx` | 문제, 그림, 선택지, 정답과 풀이 |
 | `output/first/figures/` | 각 그림의 조건과 SVG·PNG 파일 |
-| `output/first/report.json` | 그림의 실제 삽입 크기, 축소 여부, 문서 내부 검사 결과 |
+| `output/first/source_numbers.json` | 재검사용 원본 문항 번호 목록 |
+| `output/first/report.json` | 출력 순서별 원본 문항 번호(`source_numbers`, 1부터 시작), 그림의 실제 삽입 크기, 축소 여부, 문서 내부 검사 결과 |
 
 원본을 그대로 두고 학생용 문제지만 만들려면 `--student`를 붙여 새 폴더에 저장하세요.
 
