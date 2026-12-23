@@ -243,6 +243,13 @@ def main():
     spec = load_exam(folder / "exam.json")
     layout = plan(spec, folder)
     report = verify(folder, spec, layout)
+    mapping = folder / "source_numbers.json"
+    if mapping.exists():
+        numbers = read_json(mapping)
+        require(isinstance(numbers, list) and len(numbers) == len(spec["items"])
+                and all(type(n) is int and n > 0 for n in numbers)
+                and len(set(numbers)) == len(numbers), "원본 문항 번호 목록 오류")
+        report["source_numbers"] = numbers
     previous = read_json(folder / "report.json")
     require(report == previous, "생성 시 검사 기록과 일치하지 않습니다.")
     for app, path in [("hancom", args.hancom), ("word", args.word)]:

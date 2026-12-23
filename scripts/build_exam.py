@@ -137,6 +137,7 @@ def build(source, destination, guarded=False, *, student=False, selection=None, 
         "기존 폴더를 덮어쓰지 않습니다. 새 출력 폴더 이름을 지정하세요.",
     )
     spec = load_exam(source)
+    numbers = {id(item): n for n, item in enumerate(spec["items"], 1)}
     spec["items"] = selected_items(spec["items"], selection, subjects, exclude, seed, limit)
     if student:
         spec["solutions"] = False
@@ -155,6 +156,8 @@ def build(source, destination, guarded=False, *, student=False, selection=None, 
         hancom(spec, layout, folder)
         word(spec, layout, folder)
         report = verify(folder, spec, layout)
+        report["source_numbers"] = [numbers[id(item)] for item in spec["items"]]
+        save_json(folder / "source_numbers.json", report["source_numbers"])
         save_json(folder / "report.json", report)
         require(
             not dest.exists() and not dest.is_symlink(), "출력 경로가 이미 생겼습니다."

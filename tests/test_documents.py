@@ -56,6 +56,12 @@ class DocumentTest(unittest.TestCase):
         items = read_json(self.dst / "exam.json")["items"]
         self.assertEqual([q["ask"] for q in items], [x.split("] ")[1] for x in full[:2]])
 
+    def test_duplicate_questions_keep_their_source_numbers(self):
+        self.exam["items"] = [dict(self.q) for _ in range(4)]
+        result = self.cli(self.dst, "--items", "4,2,1", "--student")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(read_json(self.dst / "report.json")["source_numbers"], [4, 2, 1])
+
     def test_seeded_order(self):
         self.exam["items"] = [dict(self.q, ask=f"질문 {i}") for i in range(1, 6)]
         flags = ["--exclude-items", "3", "--shuffle-seed", "42"]
