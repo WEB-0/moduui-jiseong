@@ -42,6 +42,21 @@ class DocumentTest(unittest.TestCase):
             cwd=self.base, capture_output=True, text=True,
         )
 
+    def test_subject_index(self):
+        self.exam["items"] = [
+            dict(self.q, subject="수학"), dict(self.q, subject="영어"),
+            dict(self.q, subject=unicodedata.normalize("NFD", "수학")),
+        ]
+        result = self.cli("--list-subjects")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines(), ["수학 (2문항)  1,3", "영어 (1문항)  2"])
+        self.assertEqual(list(self.base.iterdir()), [self.src])
+        for extra in [[self.dst], ["--student"], ["--guarded"], ["--items", "1"],
+                      ["--subject", "영어"], ["--list-items"]]:
+            with self.subTest(extra=extra):
+                self.assertEqual(self.cli("--list-subjects", *extra).returncode, 2)
+                self.assertFalse(self.dst.exists())
+
     def test_list_items(self):
         self.exam["items"] = [
             dict(self.q, ask="첫\n질문"),
