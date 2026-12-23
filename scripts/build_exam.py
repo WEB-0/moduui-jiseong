@@ -84,6 +84,24 @@ def select_subjects(items, subjects):
     return [q for q in items if key(q["subject"]) in wanted]
 
 
+def selected_items(items, selection, subjects):
+    require(selection is None or subjects is None, "--items와 --subject 중 하나만 지정하세요.")
+    if subjects is not None:
+        return select_subjects(items, subjects)
+    if selection is not None:
+        return select_questions(items, selection)
+    return items
+
+
+def list_items(source, selection, subjects):
+    items = load_exam(source)["items"]
+    # 내용이 같은 문항도 각각의 원본 번호를 유지한다.
+    numbers = {id(q): n for n, q in enumerate(items, 1)}
+    for q in selected_items(items, selection, subjects):
+        prompt = " ".join(q["ask"].split())
+        print(f"{numbers[id(q)]}. [{q['subject']}] {prompt}")
+
+
 def build(source, destination, guarded=False, *, student=False, selection=None, subjects=None):
     from exam_formats import hancom, word
 
@@ -93,11 +111,7 @@ def build(source, destination, guarded=False, *, student=False, selection=None, 
         "기존 폴더를 덮어쓰지 않습니다. 새 출력 폴더 이름을 지정하세요.",
     )
     spec = load_exam(source)
-    require(selection is None or subjects is None, "--items와 --subject 중 하나만 지정하세요.")
-    if subjects is not None:
-        spec["items"] = select_subjects(spec["items"], subjects)
-    if selection is not None:
-        spec["items"] = select_questions(spec["items"], selection)
+    spec["items"] = selected_items(spec["items"], selection, subjects)
     if student:
         spec["solutions"] = False
     if not spec["solutions"]:
@@ -126,7 +140,10 @@ def build(source, destination, guarded=False, *, student=False, selection=None, 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="문항집 JSON")
-    parser.add_argument("out", type=Path, help="새로 만들 출력 폴더")
+    parser.add_argument("out", type=Path, nargs="?", help="새로 만들 출력 폴더 (목록 조회 시 생략)")
+    parser.add_argument(
+        "--list-items", action="store_true", help="문서를 만들지 않고 원본 번호·과목·질문만 출력",
+    )
     parser.add_argument(
         "--guarded",
         action="store_true",
@@ -150,6 +167,13 @@ def main():
         help="원본에서 고를 문항 번호 또는 범위. 예를 들어 5,2-4 또는 5,2~4는 5·2·3·4번 순서",
     )
     args = parser.parse_args()
+    if args.list_items:
+        if args.out is not None or args.student or args.guarded:
+            parser.error("--list-items는 출력 폴더, --student, --guarded와 함께 쓸 수 없습니다.")
+        list_items(args.input, args.items, args.subject)
+        return
+    if args.out is None:
+        parser.error("문서를 만들려면 출력 폴더를 지정하세요.")
     result = build(
         args.input, args.out, args.guarded,
         student=args.student, selection=args.items, subjects=args.subject,
