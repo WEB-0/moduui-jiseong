@@ -63,6 +63,8 @@ python scripts/build_exam.py examples/documents/subjects24.json --list-items
 python scripts/build_exam.py examples/documents/subjects24.json --list-items --items 5,2-4
 ```
 
+일부 문항만 빼고 싶다면 `--exclude-items 3,7-9`로 원본 3·7·8·9번을 제외하세요. 남은 문항은 원본 순서대로 새 번호를 받습니다. `--list-items`로 남을 원본 번호를 확인하거나 `--student`로 학생용 시험지를 만들 수 있습니다. 선택 방식은 `--items`, `--subject`, `--exclude-items` 중 하나만 사용하세요.
+
 24문항 중 5번을 먼저 풀고 2~4번을 이어서 풀게 하려면 `--items 5,2-4`를 붙이세요. 그림과 해설도 새 순서에 맞춰 1~4번으로 바뀝니다. `--student`와 함께 쓸 수 있습니다.
 
 ```bash

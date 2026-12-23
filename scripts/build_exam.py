@@ -47,13 +47,13 @@ def render(spec, folder, guarded):
 _ITEM_SYMBOLS = str.maketrans("０１２３４５６７８９，、－–—~～〜", "0123456789,,------")
 
 
-def select_questions(items, selection):
+def select_questions(items, selection, *, option="--items"):
     """1부터 시작하는 문항 번호와 범위를 지정한 순서대로 선택한다."""
     chosen = []
     seen = set()
     for part in selection.translate(_ITEM_SYMBOLS).split(","):
         match = re.fullmatch(r"([0-9]{1,3})(?:\s*-\s*([0-9]{1,3}))?", part.strip())
-        require(match, "--items에는 3,1-2처럼 문항 번호와 범위를 적으세요.")
+        require(match, f"{option}에는 3,1-2처럼 문항 번호와 범위를 적으세요.")
         first = int(match[1])
         last = int(match[2] or match[1])
         require(
@@ -93,8 +93,13 @@ def select_subjects(items, subjects):
     return [q for q in items if subject_key(q["subject"]) in wanted]
 
 
-def selected_items(items, selection, subjects):
-    require(selection is None or subjects is None, "--items와 --subject 중 하나만 지정하세요.")
+def selected_items(items, selection, subjects, exclude=None):
+    require(sum(v is not None for v in (selection, subjects, exclude)) <= 1,
+            "--items, --subject, --exclude-items 중 하나만 지정하세요.")
+    if exclude is not None:
+        omitted = set(select_questions(range(len(items)), exclude, option="--exclude-items"))
+        require(len(omitted) < len(items), "모든 문항을 제외할 수 없습니다.")
+        return [item for i, item in enumerate(items) if i not in omitted]
     if subjects is not None:
         return select_subjects(items, subjects)
     if selection is not None:
@@ -102,16 +107,16 @@ def selected_items(items, selection, subjects):
     return items
 
 
-def list_items(source, selection, subjects):
+def list_items(source, selection, subjects, exclude=None):
     items = load_exam(source)["items"]
     # 내용이 같은 문항도 각각의 원본 번호를 유지한다.
     numbers = {id(q): n for n, q in enumerate(items, 1)}
-    for q in selected_items(items, selection, subjects):
+    for q in selected_items(items, selection, subjects, exclude):
         prompt = " ".join(q["ask"].split())
         print(f"{numbers[id(q)]}. [{q['subject']}] {prompt}")
 
 
-def build(source, destination, guarded=False, *, student=False, selection=None, subjects=None):
+def build(source, destination, guarded=False, *, student=False, selection=None, subjects=None, exclude=None):
     from exam_formats import hancom, word
 
     dest = Path(destination).absolute()
@@ -120,7 +125,7 @@ def build(source, destination, guarded=False, *, student=False, selection=None, 
         "기존 폴더를 덮어쓰지 않습니다. 새 출력 폴더 이름을 지정하세요.",
     )
     spec = load_exam(source)
-    spec["items"] = selected_items(spec["items"], selection, subjects)
+    spec["items"] = selected_items(spec["items"], selection, subjects, exclude)
     if student:
         spec["solutions"] = False
     if not spec["solutions"]:
@@ -175,26 +180,29 @@ def main():
         metavar="N,M-K",
         help="원본에서 고를 문항 번호 또는 범위. 예를 들어 5,2-4 또는 5,2~4는 5·2·3·4번 순서",
     )
+    group.add_argument(
+        "--exclude-items", metavar="N,M-K", help="원본 번호로 지정한 문항만 빼고 나머지는 원본 순서 유지",
+    )
     parser.add_argument(
         "--list-subjects", action="store_true", help="과목별 문항 수와 원본 번호만 출력",
     )
     args = parser.parse_args()
     if args.list_subjects:
         if (args.out is not None or args.student or args.guarded or args.list_items
-                or args.items is not None or args.subject is not None):
+                or args.items is not None or args.subject is not None or args.exclude_items is not None):
             parser.error("--list-subjects는 문항집 JSON만 지정하세요.")
         list_subjects(args.input)
         return
     if args.list_items:
         if args.out is not None or args.student or args.guarded:
             parser.error("--list-items는 출력 폴더, --student, --guarded와 함께 쓸 수 없습니다.")
-        list_items(args.input, args.items, args.subject)
+        list_items(args.input, args.items, args.subject, args.exclude_items)
         return
     if args.out is None:
         parser.error("문서를 만들려면 출력 폴더를 지정하세요.")
     result = build(
         args.input, args.out, args.guarded,
-        student=args.student, selection=args.items, subjects=args.subject,
+        student=args.student, selection=args.items, subjects=args.subject, exclude=args.exclude_items,
     )
     print(
         f"OK {result['questions']}문항, 그림 {len(result['figures'])}개, {result['paper']} 예상 {result['planned_pages']}쪽. HWPX·DOCX 내부 검사 통과"

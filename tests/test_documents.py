@@ -42,6 +42,20 @@ class DocumentTest(unittest.TestCase):
             cwd=self.base, capture_output=True, text=True,
         )
 
+    def test_exclude_items(self):
+        self.exam["items"] = [dict(self.q, ask=f"질문 {i}") for i in range(1, 5)]
+        preview = self.cli("--list-items", "--exclude-items", "２～３")
+        self.assertEqual(preview.returncode, 0, preview.stderr)
+        self.assertEqual(preview.stdout.splitlines(), ["1. [확률과 통계] 질문 1", "4. [확률과 통계] 질문 4"])
+        for extra in [["1-4"], ["2,2"], ["5"], ["1", "--items", "2"], ["1", "--subject", "영어"]]:
+            with self.subTest(extra=extra):
+                self.assertNotEqual(self.cli(self.dst, "--exclude-items", *extra).returncode, 0)
+                self.assertFalse(self.dst.exists())
+        result = self.cli(self.dst, "--student", "--exclude-items", "2-3")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("OK 2문항", result.stdout)
+        self.assertEqual(read_json(self.src), self.exam)
+
     def test_subject_index(self):
         self.exam["items"] = [
             dict(self.q, subject="수학"), dict(self.q, subject="영어"),
