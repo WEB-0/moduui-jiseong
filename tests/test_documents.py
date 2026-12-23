@@ -35,6 +35,39 @@ class DocumentTest(unittest.TestCase):
             self.run_build()
         self.assertFalse(self.dst.exists())
 
+    def cli(self, *args):
+        save_json(self.src, self.exam)
+        return subprocess.run(
+            [sys.executable, str(ROOT / "scripts/build_exam.py"), str(self.src), *args],
+            cwd=self.base, capture_output=True, text=True,
+        )
+
+    def test_list_items(self):
+        self.exam["items"] = [
+            dict(self.q, ask="첫\n질문"),
+            dict(self.q, subject="수학", ask="둘째 질문", why="비공개 해설"),
+            dict(self.q, subject="수학", ask="셋째 질문"),
+        ]
+        for flags, expected in [
+            ([], ["1. [확률과 통계] 첫 질문", "2. [수학] 둘째 질문", "3. [수학] 셋째 질문"]),
+            (["--subject", "수학"], ["2. [수학] 둘째 질문", "3. [수학] 셋째 질문"]),
+            (["--items", "3,1"], ["3. [수학] 셋째 질문", "1. [확률과 통계] 첫 질문"]),
+        ]:
+            with self.subTest(flags=flags):
+                result = self.cli("--list-items", *flags)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout.splitlines(), expected)
+                self.assertEqual(list(self.base.iterdir()), [self.src])
+
+    def test_list_items_errors(self):
+        for flags in [[], ["--list-items", self.dst], ["--list-items", "--student"],
+                      ["--list-items", "--guarded"], ["--list-items", "--items", "2"]]:
+            with self.subTest(flags=flags):
+                result = self.cli(*flags)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+                self.assertFalse(self.dst.exists())
+
     def test_hwpx_title_space_style(self):
         self.run_build()
         with ZipFile(self.dst / "exam.hwpx") as z:

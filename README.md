@@ -54,6 +54,13 @@ python scripts/build_exam.py examples/documents/axon-pair.json output/student --
 
 입력 JSON의 최상위에 `"solutions": false`를 지정해 두면 항상 학생용으로 만듭니다. [간단한 표 예제](examples/documents/sample.json) · [과목별 24문항](examples/documents/subjects24.json) · [입력 형식](references/documents.md)
 
+문항을 고르기 전에 원본 번호와 과목, 질문을 한 줄씩 확인하려면 출력 폴더를 생략하고 `--list-items`를 붙이세요. 정답과 해설은 표시하지 않으며 파일도 만들지 않습니다. `--subject`로 과목을 좁히거나 `--items`로 순서를 미리 확인해도 원본 번호가 유지됩니다.
+
+```bash
+python scripts/build_exam.py examples/documents/subjects24.json --list-items
+python scripts/build_exam.py examples/documents/subjects24.json --list-items --items 5,2-4
+```
+
 24문항 중 5번을 먼저 풀고 2~4번을 이어서 풀게 하려면 `--items 5,2-4`를 붙이세요. 그림과 해설도 새 순서에 맞춰 1~4번으로 바뀝니다. `--student`와 함께 쓸 수 있습니다.
 
 ```bash
