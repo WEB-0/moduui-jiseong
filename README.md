@@ -66,6 +66,12 @@ python scripts/build_exam.py examples/documents/subjects24.json --list-items --i
 
 일부 문항만 빼고 싶다면 `--exclude-items 3,7-9`로 원본 3·7·8·9번을 제외하세요. 남은 문항은 원본 순서대로 새 번호를 받습니다. `--list-items`로 남을 원본 번호를 확인하거나 `--student`로 학생용 시험지를 만들 수 있습니다. 선택 방식은 `--items`, `--subject`, `--exclude-items` 중 하나만 사용하세요.
 
+**객관식과 단답형 골라 내기** — 문항 번호나 과목을 고른 뒤 `--kind choice`를 함께 주면 선택지가 있는 객관식만, `--kind short`를 주면 단답형만 남습니다. 그 뒤에 순서 섞기와 회차별 건너뛰기, 문항 수 제한을 적용합니다. 일치하는 문항이 없으면 출력 폴더를 만들지 않습니다.
+
+```sh
+python scripts/build_exam.py examples/documents/sample.json --list-items --kind choice
+```
+
 **짧은 시험 만들기** — `--shuffle-seed 42 --limit 5`로 선택한 문항을 섞고 앞의 5문항만 사용합니다. 섞지 않으면 선택 순서를 따릅니다. 목록과 실제 제작에 같은 옵션을 사용하세요. 1보다 작거나 선택한 문항 수를 넘으면 중단합니다.
 
 **겹치지 않는 두 회차 만들기** — 같은 문항집과 같은 섞기 값으로 첫 5문항을 사용한 뒤, 다음 회차에는 `--skip 5`로 앞의 5문항을 건너뜁니다. 문항 선택, 순서 섞기, 건너뛰기, 문항 수 제한 순으로 적용합니다. 남은 문항을 모두 쓰려면 `--limit`을 생략하세요.

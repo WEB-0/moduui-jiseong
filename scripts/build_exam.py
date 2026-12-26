@@ -108,8 +108,12 @@ def filter_items(items, selection, subjects, exclude):
     return items
 
 
-def selected_items(items, selection, subjects, exclude=None, seed=None, limit=None, skip=0):
+def selected_items(items, selection, subjects, exclude=None, seed=None, limit=None, skip=0, kind=None):
     chosen = filter_items(items, selection, subjects, exclude)
+    if kind is not None:
+        require(kind in ("choice", "short"), "문항 유형은 choice 또는 short로 지정하세요.")
+        chosen = [q for q in chosen if ("choices" in q) == (kind == "choice")]
+        require(chosen, "선택한 범위에 요청한 유형의 문항이 없습니다.")
     if seed is not None:
         chosen = chosen.copy()
         random.Random(seed).shuffle(chosen)
@@ -121,16 +125,16 @@ def selected_items(items, selection, subjects, exclude=None, seed=None, limit=No
     return chosen
 
 
-def list_items(source, selection, subjects, exclude=None, seed=None, limit=None, skip=0):
+def list_items(source, selection, subjects, exclude=None, seed=None, limit=None, skip=0, kind=None):
     items = load_exam(source)["items"]
     # 내용이 같은 문항도 각각의 원본 번호를 유지한다.
     numbers = {id(q): n for n, q in enumerate(items, 1)}
-    for q in selected_items(items, selection, subjects, exclude, seed, limit, skip):
+    for q in selected_items(items, selection, subjects, exclude, seed, limit, skip, kind):
         prompt = " ".join(q["ask"].split())
         print(f"{numbers[id(q)]}. [{q['subject']}] {prompt}")
 
 
-def build(source, destination, guarded=False, *, student=False, selection=None, subjects=None, exclude=None, seed=None, limit=None, skip=0):
+def build(source, destination, guarded=False, *, student=False, selection=None, subjects=None, exclude=None, seed=None, limit=None, skip=0, kind=None):
     from exam_formats import hancom, word
 
     dest = Path(destination).absolute()
@@ -140,7 +144,7 @@ def build(source, destination, guarded=False, *, student=False, selection=None, 
     )
     spec = load_exam(source)
     numbers = {id(item): n for n, item in enumerate(spec["items"], 1)}
-    spec["items"] = selected_items(spec["items"], selection, subjects, exclude, seed, limit, skip)
+    spec["items"] = selected_items(spec["items"], selection, subjects, exclude, seed, limit, skip, kind)
     if student:
         spec["solutions"] = False
     if not spec["solutions"]:
@@ -203,6 +207,8 @@ def main():
     parser.add_argument(
         "--list-subjects", action="store_true", help="과목별 문항 수와 원본 번호만 출력",
     )
+    parser.add_argument("--kind", choices=("choice", "short"),
+                        help="선택한 문항 중 객관식(choice) 또는 단답형(short)만 사용")
     parser.add_argument("--skip", type=int, metavar="N", help="선택과 섞기 후 앞에서 N문항 건너뛰기")
     parser.add_argument("--limit", type=int, metavar="N", help="건너뛴 뒤 남은 문항 중 앞에서 N문항만 사용")
     parser.add_argument("--shuffle-seed", type=int, metavar="N",
@@ -210,7 +216,7 @@ def main():
     args = parser.parse_args()
     if args.list_subjects:
         if (args.out is not None or args.student or args.guarded or args.list_items
-                or args.skip is not None or args.limit is not None or args.shuffle_seed is not None
+                or args.kind is not None or args.skip is not None or args.limit is not None or args.shuffle_seed is not None
                 or args.items is not None or args.subject is not None or args.exclude_items is not None):
             parser.error("--list-subjects는 문항집 JSON만 지정하세요.")
         list_subjects(args.input)
@@ -219,14 +225,14 @@ def main():
     if args.list_items:
         if args.out is not None or args.student or args.guarded:
             parser.error("--list-items는 출력 폴더, --student, --guarded와 함께 쓸 수 없습니다.")
-        list_items(args.input, args.items, args.subject, args.exclude_items, args.shuffle_seed, args.limit, skip)
+        list_items(args.input, args.items, args.subject, args.exclude_items, args.shuffle_seed, args.limit, skip, args.kind)
         return
     if args.out is None:
         parser.error("문서를 만들려면 출력 폴더를 지정하세요.")
     result = build(
         args.input, args.out, args.guarded,
         student=args.student, selection=args.items, subjects=args.subject, exclude=args.exclude_items,
-        seed=args.shuffle_seed, limit=args.limit, skip=skip,
+        seed=args.shuffle_seed, limit=args.limit, skip=skip, kind=args.kind,
     )
     print(
         f"OK {result['questions']}문항, 그림 {len(result['figures'])}개, {result['paper']} 예상 {result['planned_pages']}쪽. HWPX·DOCX 내부 검사 통과"
