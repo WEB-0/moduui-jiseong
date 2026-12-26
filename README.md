@@ -72,6 +72,12 @@ python scripts/build_exam.py examples/documents/subjects24.json --list-items --i
 python scripts/build_exam.py examples/documents/sample.json --list-items --kind choice
 ```
 
+**인쇄 용지 바꾸기** — 같은 문항집에서 교실 배부용 A4와 작은 A5 시험지를 따로 만들 수 있습니다. `--paper A4` 또는 `--paper A5`를 지정하면 해당 크기로 다시 배치합니다. 원본은 그대로 두며 옵션을 빼면 문항집 설정을 따릅니다. 작은 용지에 내용이 들어가지 않으면 제작을 중단합니다.
+
+```sh
+python scripts/build_exam.py examples/documents/sample.json output/class-a4 --student --paper A4
+```
+
 **짧은 시험 만들기** — `--shuffle-seed 42 --limit 5`로 선택한 문항을 섞고 앞의 5문항만 사용합니다. 섞지 않으면 선택 순서를 따릅니다. 목록과 실제 제작에 같은 옵션을 사용하세요. 1보다 작거나 선택한 문항 수를 넘으면 중단합니다.
 
 **겹치지 않는 두 회차 만들기** — 같은 문항집과 같은 섞기 값으로 첫 5문항을 사용한 뒤, 다음 회차에는 `--skip 5`로 앞의 5문항을 건너뜁니다. 문항 선택, 순서 섞기, 건너뛰기, 문항 수 제한 순으로 적용합니다. 남은 문항을 모두 쓰려면 `--limit`을 생략하세요.

@@ -134,7 +134,7 @@ def list_items(source, selection, subjects, exclude=None, seed=None, limit=None,
         print(f"{numbers[id(q)]}. [{q['subject']}] {prompt}")
 
 
-def build(source, destination, guarded=False, *, student=False, selection=None, subjects=None, exclude=None, seed=None, limit=None, skip=0, kind=None):
+def build(source, destination, guarded=False, *, student=False, selection=None, subjects=None, exclude=None, seed=None, limit=None, skip=0, kind=None, paper=None):
     from exam_formats import hancom, word
 
     dest = Path(destination).absolute()
@@ -143,6 +143,9 @@ def build(source, destination, guarded=False, *, student=False, selection=None, 
         "기존 폴더를 덮어쓰지 않습니다. 새 출력 폴더 이름을 지정하세요.",
     )
     spec = load_exam(source)
+    if paper is not None:
+        require(paper in ("A4", "A5"), "용지는 A4 또는 A5로 지정하세요.")
+        spec["paper"] = paper
     numbers = {id(item): n for n, item in enumerate(spec["items"], 1)}
     spec["items"] = selected_items(spec["items"], selection, subjects, exclude, seed, limit, skip, kind)
     if student:
@@ -207,6 +210,7 @@ def main():
     parser.add_argument(
         "--list-subjects", action="store_true", help="과목별 문항 수와 원본 번호만 출력",
     )
+    parser.add_argument("--paper", choices=("A4", "A5"), help="이번 출력에 사용할 용지 크기")
     parser.add_argument("--kind", choices=("choice", "short"),
                         help="선택한 문항 중 객관식(choice) 또는 단답형(short)만 사용")
     parser.add_argument("--skip", type=int, metavar="N", help="선택과 섞기 후 앞에서 N문항 건너뛰기")
@@ -214,6 +218,8 @@ def main():
     parser.add_argument("--shuffle-seed", type=int, metavar="N",
                         help="선택한 문항 순서를 정수 N으로 섞기. 같은 입력과 값으로 순서 재현")
     args = parser.parse_args()
+    if args.paper is not None and (args.list_items or args.list_subjects):
+        parser.error("--paper는 문서를 만들 때만 사용할 수 있습니다.")
     if args.list_subjects:
         if (args.out is not None or args.student or args.guarded or args.list_items
                 or args.kind is not None or args.skip is not None or args.limit is not None or args.shuffle_seed is not None
@@ -232,7 +238,7 @@ def main():
     result = build(
         args.input, args.out, args.guarded,
         student=args.student, selection=args.items, subjects=args.subject, exclude=args.exclude_items,
-        seed=args.shuffle_seed, limit=args.limit, skip=skip, kind=args.kind,
+        seed=args.shuffle_seed, limit=args.limit, skip=skip, kind=args.kind, paper=args.paper,
     )
     print(
         f"OK {result['questions']}문항, 그림 {len(result['figures'])}개, {result['paper']} 예상 {result['planned_pages']}쪽. HWPX·DOCX 내부 검사 통과"
