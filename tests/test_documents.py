@@ -42,6 +42,28 @@ class DocumentTest(unittest.TestCase):
             cwd=self.base, capture_output=True, text=True,
         )
 
+    def test_kind_filters_before_paging_and_preserves_original_numbers(self):
+        short = dict(self.q, answer="12")
+        short.pop("choices")
+        self.exam["items"] = [self.q, short, self.q, short]
+        args = ["--items", "4,1-3", "--kind", "short"]
+        preview = self.cli("--list-items", *args)
+        self.assertEqual(preview.returncode, 0, preview.stderr)
+        self.assertEqual([line.split(".")[0] for line in preview.stdout.splitlines()], ["4", "2"])
+        choice = self.cli("--list-items", "--kind", "choice", "--subject", self.q["subject"])
+        self.assertEqual([line.split(".")[0] for line in choice.stdout.splitlines()], ["1", "3"])
+        empty = self.cli(self.dst, "--items", "1,3", "--kind", "short")
+        self.assertNotEqual(empty.returncode, 0)
+        self.assertIn("요청한 유형", empty.stderr)
+        self.assertFalse(self.dst.exists())
+        self.assertNotEqual(self.cli("--list-subjects", "--kind", "short").returncode, 0)
+        result = self.cli(self.dst, "--student", *args, "--skip", "1", "--limit", "1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(read_json(self.dst / "source_numbers.json"), [2])
+        q = read_json(self.dst / "exam.json")["items"][0]
+        self.assertNotIn("choices", q)
+        self.assertNotIn("answer", q)
+
     def test_quiz_limit(self):
         self.exam["items"] = [dict(self.q, ask=f"질문 {i}") for i in range(1, 6)]
         flags = ["--exclude-items", "3", "--shuffle-seed", "42"]
