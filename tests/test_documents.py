@@ -77,6 +77,26 @@ class DocumentTest(unittest.TestCase):
         self.assertNotIn("choices", q)
         self.assertNotIn("answer", q)
 
+    def test_teacher_answer_key_follows_printed_order(self):
+        short = dict(self.q, answer="007")
+        short.pop("choices")
+        self.exam["items"] = [dict(self.q, answer=4), self.q, short]
+        result = self.cli(self.dst, "--answer-key", "--items", "2,3,1", "--skip", "1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((self.dst / "answer-key.txt").read_text(encoding="utf-8").splitlines(),
+                         ["01번 (원본 3번)  007", "02번 (원본 1번)  ④"])
+        self.assertEqual(read_json(self.dst / "source_numbers.json"), [3, 1])
+
+    def test_answer_key_requires_teacher_output_and_explicit_request(self):
+        for flags in (["--list-items"], ["--list-subjects"], [self.dst, "--student"]):
+            self.assertNotEqual(self.cli(*flags, "--answer-key").returncode, 0)
+        self.exam["solutions"] = False
+        self.assertNotEqual(self.cli(self.dst, "--answer-key").returncode, 0)
+        self.assertFalse(self.dst.exists())
+        self.exam["solutions"] = True
+        self.run_build()
+        self.assertFalse((self.dst / "answer-key.txt").exists())
+
     def test_quiz_limit(self):
         self.exam["items"] = [dict(self.q, ask=f"질문 {i}") for i in range(1, 6)]
         flags = ["--exclude-items", "3", "--shuffle-seed", "42"]

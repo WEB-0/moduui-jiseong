@@ -223,9 +223,12 @@ def question(spec, q, i, usable):
     return rows
 
 
+def answer_label(q):
+    return letters[q["answer"] - 1] if "choices" in q else str(q["answer"])
+
+
 def solution(q, i):
-    ans = letters[q["answer"] - 1] if "choices" in q else str(q["answer"])
-    title = f"{i:02}   {q['subject']}   {ans}"
+    title = f"{i:02}   {q['subject']}   {answer_label(q)}"
     if "topic" in q:
         title += "     " + q["topic"]
     return [("key", title)] + paragraphs("explain", q["why"])

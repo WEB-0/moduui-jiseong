@@ -47,6 +47,12 @@ python scripts/check_exam.py output/first
 | `output/first/source_numbers.json` | 재검사용 원본 문항 번호 목록 |
 | `output/first/report.json` | 출력 순서별 원본 문항 번호(`source_numbers`, 1부터 시작), 그림의 실제 삽입 크기, 축소 여부, 문서 내부 검사 결과 |
 
+교사용 문서에 **빠른 채점용 정답표**를 추가하려면 `--answer-key`를 붙입니다. `answer-key.txt`에는 최종 인쇄 순서대로 `01번 (원본 3번)  ④`처럼 기록합니다. 섞거나 일부만 뽑아도 원본과 대조할 수 있습니다. 학생용 문서나 목록 조회에서는 사용할 수 없습니다.
+
+```bash
+python scripts/build_exam.py examples/documents/subjects24.json output/teacher --shuffle-seed 42 --limit 5 --answer-key
+```
+
 원본을 그대로 두고 학생용 문제지만 만들려면 `--student`를 붙여 새 폴더에 저장하세요.
 
 ```bash
