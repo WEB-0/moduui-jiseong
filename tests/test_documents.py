@@ -42,6 +42,19 @@ class DocumentTest(unittest.TestCase):
             cwd=self.base, capture_output=True, text=True,
         )
 
+    def test_paper_override_only_affects_generated_documents(self):
+        self.exam["paper"] = "A5"
+        for options in (["--list-items"], ["--list-subjects"]):
+            self.assertNotEqual(self.cli(*options, "--paper", "A4").returncode, 0)
+        self.assertNotEqual(self.cli(self.dst, "--paper", "A3").returncode, 0)
+        self.assertFalse(self.dst.exists())
+        result = self.cli(self.dst, "--student", "--paper", "A4")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("A4", result.stdout)
+        self.assertEqual(read_json(self.src), self.exam)
+        for name in ("exam.json", "report.json"):
+            self.assertEqual(read_json(self.dst / name)["paper"], "A4")
+
     def test_kind_filters_before_paging_and_preserves_original_numbers(self):
         short = dict(self.q, answer="12")
         short.pop("choices")
