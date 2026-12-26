@@ -68,6 +68,16 @@ python scripts/build_exam.py examples/documents/subjects24.json --list-items --i
 
 **짧은 시험 만들기** — `--shuffle-seed 42 --limit 5`로 선택한 문항을 섞고 앞의 5문항만 사용합니다. 섞지 않으면 선택 순서를 따릅니다. 목록과 실제 제작에 같은 옵션을 사용하세요. 1보다 작거나 선택한 문항 수를 넘으면 중단합니다.
 
+**겹치지 않는 두 회차 만들기** — 같은 문항집과 같은 섞기 값으로 첫 5문항을 사용한 뒤, 다음 회차에는 `--skip 5`로 앞의 5문항을 건너뜁니다. 문항 선택, 순서 섞기, 건너뛰기, 문항 수 제한 순으로 적용합니다. 남은 문항을 모두 쓰려면 `--limit`을 생략하세요.
+
+```sh
+python scripts/build_exam.py examples/documents/subjects24.json output/day1 --student --shuffle-seed 42 --limit 5
+python scripts/build_exam.py examples/documents/subjects24.json output/day2 --student --shuffle-seed 42 --skip 5 --limit 5
+python scripts/build_exam.py examples/documents/subjects24.json --list-items --shuffle-seed 42 --skip 5 --limit 5
+```
+
+회차별 원본 번호는 `source_numbers.json`에서 확인합니다. 음수만큼 건너뛰거나 남는 문항이 없거나 남은 수보다 많이 요청하면 문서를 만들지 않습니다.
+
 **문항 순서 섞기** — 같은 원본, 선택 옵션, Python 환경에서 `--shuffle-seed 42`처럼 같은 정수를 사용하면 학생용과 해설용 문항 순서가 일치합니다. 선택지 순서는 유지됩니다. 공통 지문이나 순서가 중요한 문항은 먼저 목록으로 확인하세요.
 
 ```bash
