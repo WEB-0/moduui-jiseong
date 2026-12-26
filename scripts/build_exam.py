@@ -10,7 +10,7 @@ import unicodedata
 from pathlib import Path
 
 from check_exam import verify
-from exam_layout import DPI, load_exam, plan, require, save_json
+from exam_layout import DPI, answer_label, load_exam, plan, require, save_json
 
 
 def render(spec, folder, guarded):
@@ -134,7 +134,7 @@ def list_items(source, selection, subjects, exclude=None, seed=None, limit=None,
         print(f"{numbers[id(q)]}. [{q['subject']}] {prompt}")
 
 
-def build(source, destination, guarded=False, *, student=False, selection=None, subjects=None, exclude=None, seed=None, limit=None, skip=0, kind=None, paper=None):
+def build(source, destination, guarded=False, *, student=False, selection=None, subjects=None, exclude=None, seed=None, limit=None, skip=0, kind=None, paper=None, answer_key=False):
     from exam_formats import hancom, word
 
     dest = Path(destination).absolute()
@@ -143,6 +143,8 @@ def build(source, destination, guarded=False, *, student=False, selection=None, 
         "기존 폴더를 덮어쓰지 않습니다. 새 출력 폴더 이름을 지정하세요.",
     )
     spec = load_exam(source)
+    if answer_key:
+        require(not student and spec["solutions"], "학생용 시험지에는 정답표를 만들 수 없습니다.")
     if paper is not None:
         require(paper in ("A4", "A5"), "용지는 A4 또는 A5로 지정하세요.")
         spec["paper"] = paper
@@ -168,6 +170,12 @@ def build(source, destination, guarded=False, *, student=False, selection=None, 
         report["source_numbers"] = [numbers[id(item)] for item in spec["items"]]
         save_json(folder / "source_numbers.json", report["source_numbers"])
         save_json(folder / "report.json", report)
+        if answer_key:
+            rows = [
+                f"{i:02}번 (원본 {numbers[id(q)]}번)  {answer_label(q)}"
+                for i, q in enumerate(spec["items"], 1)
+            ]
+            (folder / "answer-key.txt").write_text("\n".join(rows) + "\n", encoding="utf-8")
         require(
             not dest.exists() and not dest.is_symlink(), "출력 경로가 이미 생겼습니다."
         )
@@ -210,6 +218,8 @@ def main():
     parser.add_argument(
         "--list-subjects", action="store_true", help="과목별 문항 수와 원본 번호만 출력",
     )
+    parser.add_argument("--answer-key", action="store_true",
+                        help="교사용 출력에 배치 순서와 원본 번호를 함께 적은 정답표 추가")
     parser.add_argument("--paper", choices=("A4", "A5"), help="이번 출력에 사용할 용지 크기")
     parser.add_argument("--kind", choices=("choice", "short"),
                         help="선택한 문항 중 객관식(choice) 또는 단답형(short)만 사용")
@@ -218,6 +228,8 @@ def main():
     parser.add_argument("--shuffle-seed", type=int, metavar="N",
                         help="선택한 문항 순서를 정수 N으로 섞기. 같은 입력과 값으로 순서 재현")
     args = parser.parse_args()
+    if args.answer_key and (args.list_items or args.list_subjects or args.student):
+        parser.error("--answer-key는 교사용 문서를 만들 때만 사용할 수 있습니다.")
     if args.paper is not None and (args.list_items or args.list_subjects):
         parser.error("--paper는 문서를 만들 때만 사용할 수 있습니다.")
     if args.list_subjects:
@@ -239,6 +251,7 @@ def main():
         args.input, args.out, args.guarded,
         student=args.student, selection=args.items, subjects=args.subject, exclude=args.exclude_items,
         seed=args.shuffle_seed, limit=args.limit, skip=skip, kind=args.kind, paper=args.paper,
+        answer_key=args.answer_key,
     )
     print(
         f"OK {result['questions']}문항, 그림 {len(result['figures'])}개, {result['paper']} 예상 {result['planned_pages']}쪽. HWPX·DOCX 내부 검사 통과"
