@@ -56,6 +56,28 @@ class DocumentTest(unittest.TestCase):
         items = read_json(self.dst / "exam.json")["items"]
         self.assertEqual([q["ask"] for q in items], [x.split("] ")[1] for x in full[:2]])
 
+    def test_next_quiz_uses_the_next_slice_of_the_same_shuffle(self):
+        self.exam["items"] = [dict(self.q, ask=f"질문 {i}") for i in range(1, 7)]
+        flags = ["--exclude-items", "2", "--shuffle-seed", "15"]
+        full = self.cli("--list-items", *flags).stdout.splitlines()
+        self.assertEqual(len(full), 5)
+        first = self.cli("--list-items", *flags, "--limit", "2")
+        second = self.cli("--list-items", *flags, "--skip", "2")
+        self.assertEqual(first.stdout.splitlines() + second.stdout.splitlines(), full)
+        for extra in (["--skip", "-1"], ["--skip", "5"], ["--skip", "3", "--limit", "3"]):
+            with self.subTest(extra=extra):
+                self.assertNotEqual(self.cli(self.dst, *flags, *extra).returncode, 0)
+                self.assertFalse(self.dst.exists())
+        self.assertNotEqual(self.cli("--list-subjects", "--skip", "0").returncode, 0)
+        result = self.cli(self.dst, "--student", *flags, "--skip", "2", "--limit", "2")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        expected = [int(row.split(".")[0]) for row in full[2:4]]
+        self.assertEqual(read_json(self.dst / "source_numbers.json"), expected)
+        actual = read_json(self.dst / "exam.json")["items"]
+        self.assertEqual([q["ask"] for q in actual], [f"질문 {i}" for i in expected])
+        self.assertTrue(all("answer" not in q for q in actual))
+        self.assertEqual(read_json(self.src), self.exam)
+
     def test_duplicate_questions_keep_their_source_numbers(self):
         self.exam["items"] = [dict(self.q) for _ in range(4)]
         result = self.cli(self.dst, "--items", "4,2,1", "--student")
