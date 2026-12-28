@@ -64,7 +64,7 @@ STYLE = {
     "ink": "black",
 }
 
-KOREAN_SERIF = ["NanumMyeongjo", "AppleMyungjo", "Noto Serif CJK KR", "Batang", "UnBatang"]
+KOREAN_SERIF = ["NanumMyeongjo", "Noto Serif CJK KR", "Batang", "UnBatang", "AppleMyungjo"]
 LATIN_SERIF = ["Times New Roman", "Times", "Nimbus Roman", "Liberation Serif", "TeX Gyre Termes", "DejaVu Serif"]
 KOREAN_SANS = ["NanumGothic", "AppleGothic", "Noto Sans CJK KR", "Malgun Gothic", "Noto Sans CJK JP"]
 
@@ -79,6 +79,11 @@ def _pick_font(cands):
 
 def setup_style(sans: bool = False, english: bool = False):
     fam = _pick_font(KOREAN_SANS if sans else KOREAN_SERIF)
+    # AppleMyungjo의 작은 글자가 Agg PNG의 왼쪽 아래에 잘려 나오는 현상을 피한다.
+    # 다른 한글 명조가 없는 Mac에서만 고딕을 우선하고, 한글 글꼴이 하나뿐이면 유지한다.
+    if fam == "AppleMyungjo":
+        fam = _pick_font(["Apple SD Gothic Neo", "AppleGothic", fam])
+        english = True  # 숫자와 영문에는 명조 계열을 유지한다.
     fams = [_pick_font(LATIN_SERIF), fam] if english else [fam, "DejaVu Serif"]
     plt.rcParams.update(
         {

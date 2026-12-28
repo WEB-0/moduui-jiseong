@@ -219,6 +219,8 @@ def verify(root, matrix=False):
         names = [
             "earth_ts_diagram",
             "math_piecewise",
+            "soc_stacked_mobility",
+            "math_exp_log",
             "soc_ternary_industry",
             "phys_collision_panels",
             "phys_circuit",
