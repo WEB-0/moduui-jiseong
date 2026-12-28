@@ -108,8 +108,14 @@ def filter_items(items, selection, subjects, exclude):
     return items
 
 
-def selected_items(items, selection, subjects, exclude=None, seed=None, limit=None, skip=0, kind=None):
+def selected_items(items, selection, subjects, exclude=None, seed=None, limit=None, skip=0, kind=None,
+                   per_subject=None):
     chosen = filter_items(items, selection, subjects, exclude)
+    if per_subject is not None:
+        require(per_subject > 0, "과목별 문항 수는 1 이상이어야 합니다.")
+        require(not skip and limit is None, "--per-subject는 --skip, --limit과 함께 쓸 수 없습니다.")
+        # 유형을 거른 뒤 한 문제도 남지 않은 과목도 확인한다.
+        remaining = dict.fromkeys((subject_key(q["subject"]) for q in chosen), per_subject)
     if kind is not None:
         require(kind in ("choice", "short"), "문항 유형은 choice 또는 short로 지정하세요.")
         chosen = [q for q in chosen if ("choices" in q) == (kind == "choice")]
@@ -117,6 +123,16 @@ def selected_items(items, selection, subjects, exclude=None, seed=None, limit=No
     if seed is not None:
         chosen = chosen.copy()
         random.Random(seed).shuffle(chosen)
+    if per_subject is not None:
+        balanced = []
+        for item in chosen:
+            key = subject_key(item["subject"])
+            if remaining[key]:
+                balanced.append(item)
+                remaining[key] -= 1
+        missing = [f"{key} {n}문항" for key, n in remaining.items() if n]
+        require(not missing, "부족한 문항 수 — " + ", ".join(missing))
+        return balanced
     require(0 <= skip < len(chosen), f"건너뛸 문항 수는 0~{len(chosen) - 1} 사이로 지정하세요.")
     chosen = chosen[skip:]
     if limit is not None:
@@ -125,16 +141,17 @@ def selected_items(items, selection, subjects, exclude=None, seed=None, limit=No
     return chosen
 
 
-def list_items(source, selection, subjects, exclude=None, seed=None, limit=None, skip=0, kind=None):
+def list_items(source, selection, subjects, exclude=None, seed=None, limit=None, skip=0, kind=None,
+               per_subject=None):
     items = load_exam(source)["items"]
     # 내용이 같은 문항도 각각의 원본 번호를 유지한다.
     numbers = {id(q): n for n, q in enumerate(items, 1)}
-    for q in selected_items(items, selection, subjects, exclude, seed, limit, skip, kind):
+    for q in selected_items(items, selection, subjects, exclude, seed, limit, skip, kind, per_subject):
         prompt = " ".join(q["ask"].split())
         print(f"{numbers[id(q)]}. [{q['subject']}] {prompt}")
 
 
-def build(source, destination, guarded=False, *, student=False, selection=None, subjects=None, exclude=None, seed=None, limit=None, skip=0, kind=None, paper=None, answer_key=False):
+def build(source, destination, guarded=False, *, student=False, selection=None, subjects=None, exclude=None, seed=None, limit=None, skip=0, kind=None, paper=None, answer_key=False, per_subject=None):
     from exam_formats import hancom, word
 
     dest = Path(destination).absolute()
@@ -149,7 +166,7 @@ def build(source, destination, guarded=False, *, student=False, selection=None, 
         require(paper in ("A4", "A5"), "용지는 A4 또는 A5로 지정하세요.")
         spec["paper"] = paper
     numbers = {id(item): n for n, item in enumerate(spec["items"], 1)}
-    spec["items"] = selected_items(spec["items"], selection, subjects, exclude, seed, limit, skip, kind)
+    spec["items"] = selected_items(spec["items"], selection, subjects, exclude, seed, limit, skip, kind, per_subject)
     if student:
         spec["solutions"] = False
     if not spec["solutions"]:
@@ -223,11 +240,14 @@ def main():
     parser.add_argument("--paper", choices=("A4", "A5"), help="이번 출력에 사용할 용지 크기")
     parser.add_argument("--kind", choices=("choice", "short"),
                         help="선택한 문항 중 객관식(choice) 또는 단답형(short)만 사용")
+    parser.add_argument("--per-subject", type=int, metavar="N", help="선택한 과목마다 정확히 N문항씩 출제")
     parser.add_argument("--skip", type=int, metavar="N", help="선택과 섞기 후 앞에서 N문항 건너뛰기")
     parser.add_argument("--limit", type=int, metavar="N", help="건너뛴 뒤 남은 문항 중 앞에서 N문항만 사용")
     parser.add_argument("--shuffle-seed", type=int, metavar="N",
                         help="선택한 문항 순서를 정수 N으로 섞기. 같은 입력과 값으로 순서 재현")
     args = parser.parse_args()
+    if args.per_subject is not None and (args.skip is not None or args.limit is not None or args.list_subjects):
+        parser.error("--per-subject는 --skip, --limit, --list-subjects와 함께 쓸 수 없습니다.")
     if args.answer_key and (args.list_items or args.list_subjects or args.student):
         parser.error("--answer-key는 교사용 문서를 만들 때만 사용할 수 있습니다.")
     if args.paper is not None and (args.list_items or args.list_subjects):
@@ -243,7 +263,7 @@ def main():
     if args.list_items:
         if args.out is not None or args.student or args.guarded:
             parser.error("--list-items는 출력 폴더, --student, --guarded와 함께 쓸 수 없습니다.")
-        list_items(args.input, args.items, args.subject, args.exclude_items, args.shuffle_seed, args.limit, skip, args.kind)
+        list_items(args.input, args.items, args.subject, args.exclude_items, args.shuffle_seed, args.limit, skip, args.kind, args.per_subject)
         return
     if args.out is None:
         parser.error("문서를 만들려면 출력 폴더를 지정하세요.")
@@ -251,7 +271,7 @@ def main():
         args.input, args.out, args.guarded,
         student=args.student, selection=args.items, subjects=args.subject, exclude=args.exclude_items,
         seed=args.shuffle_seed, limit=args.limit, skip=skip, kind=args.kind, paper=args.paper,
-        answer_key=args.answer_key,
+        answer_key=args.answer_key, per_subject=args.per_subject,
     )
     print(
         f"OK {result['questions']}문항, 그림 {len(result['figures'])}개, {result['paper']} 예상 {result['planned_pages']}쪽. HWPX·DOCX 내부 검사 통과"

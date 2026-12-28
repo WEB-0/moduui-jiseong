@@ -84,6 +84,13 @@ python scripts/build_exam.py examples/documents/sample.json --list-items --kind 
 python scripts/build_exam.py examples/documents/sample.json output/class-a4 --student --paper A4
 ```
 
+**과목별로 같은 수 출제하기** — 선택한 과목마다 정확히 한 문제씩 뽑으려면 아래처럼 목록을 확인하고 같은 옵션으로 제작하세요. `--per-subject 2`는 과목당 두 문제를 뽑습니다. 문항 유형을 거르고 순서를 섞은 뒤 각 과목의 앞쪽 문제부터 고릅니다. 문항이 부족하면 해당 과목과 부족한 수를 알리고 제작을 중단합니다. `--skip`, `--limit`과는 함께 쓸 수 없습니다.
+
+```sh
+python scripts/build_exam.py examples/documents/subjects24.json --list-items --shuffle-seed 42 --per-subject 1
+python scripts/build_exam.py examples/documents/subjects24.json output/balanced --student --shuffle-seed 42 --per-subject 1
+```
+
 **짧은 시험 만들기** — `--shuffle-seed 42 --limit 5`로 선택한 문항을 섞고 앞의 5문항만 사용합니다. 섞지 않으면 선택 순서를 따릅니다. 목록과 실제 제작에 같은 옵션을 사용하세요. 1보다 작거나 선택한 문항 수를 넘으면 중단합니다.
 
 **겹치지 않는 두 회차 만들기** — 같은 문항집과 같은 섞기 값으로 첫 5문항을 사용한 뒤, 다음 회차에는 `--skip 5`로 앞의 5문항을 건너뜁니다. 문항 선택, 순서 섞기, 건너뛰기, 문항 수 제한 순으로 적용합니다. 남은 문항을 모두 쓰려면 `--limit`을 생략하세요.
