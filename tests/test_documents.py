@@ -111,6 +111,32 @@ class DocumentTest(unittest.TestCase):
         items = read_json(self.dst / "exam.json")["items"]
         self.assertEqual([q["ask"] for q in items], [x.split("] ")[1] for x in full[:2]])
 
+    def test_equal_count_per_subject_matches_preview_and_source_numbers(self):
+        names = ["수학", unicodedata.normalize("NFD", "수학"), "영어", "수학", "영어"]
+        self.exam["items"] = [dict(self.q, subject=s, ask=f"질문 {i}") for i, s in enumerate(names, 1)]
+        flags = ["--per-subject", "2"]
+        ordered = self.cli("--list-items", *flags)
+        self.assertEqual([line.split(".")[0] for line in ordered.stdout.splitlines()], ["1", "2", "3", "5"])
+        flags += ["--shuffle-seed", "37"]
+        preview = self.cli("--list-items", *flags)
+        expected = [int(row.split(".")[0]) for row in preview.stdout.splitlines()]
+        self.assertEqual(len(expected), 4)
+        self.assertEqual(len({3, 5}.intersection(expected)), 2)
+        result = self.cli(self.dst, "--student", *flags)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(read_json(self.dst / "source_numbers.json"), expected)
+        self.assertTrue(all("answer" not in q for q in read_json(self.dst / "exam.json")["items"]))
+
+    def test_subject_shortfall_does_not_silently_drop_a_class(self):
+        self.exam["items"] = [dict(self.q, subject="수학"),
+                              {"subject": "영어", "ask": "one의 뜻은?", "answer": "하나", "why": "수 1이다."}]
+        result = self.cli(self.dst, "--per-subject", "1", "--kind", "choice")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("영어 1문항", result.stderr)
+        for args in [["0"], ["2"], ["1", "--limit", "1"], ["1", "--skip", "0"]]:
+            self.assertNotEqual(self.cli(self.dst, "--per-subject", *args).returncode, 0)
+        self.assertFalse(self.dst.exists())
+
     def test_next_quiz_uses_the_next_slice_of_the_same_shuffle(self):
         self.exam["items"] = [dict(self.q, ask=f"질문 {i}") for i in range(1, 7)]
         flags = ["--exclude-items", "2", "--shuffle-seed", "15"]
